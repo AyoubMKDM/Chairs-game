@@ -321,6 +321,10 @@
 
     <!-- Control Launchers -->
     <div class="flex items-center gap-2">
+      <button id="btnToggleStandby" onclick="togglePresenterStandby()" title="Show Blue Presenter Screen with Logo (B)"
+        class="px-3.5 py-2 rounded-xl bg-[#0B1C47]/90 hover:bg-blue-900 border border-blue-400/40 text-sm font-bold text-cyan-200 transition cursor-pointer">
+        🟦 Presenter
+      </button>
       <button id="btnToggleTitleScreen" onclick="toggleIntroSplash(true)" title="Show THE CHAIRS Title Screen"
         class="px-3.5 py-2 rounded-xl bg-[#0B1C47]/90 hover:bg-blue-900 border border-amber-400/40 text-sm font-bold text-amber-300 transition cursor-pointer">
         🎬 Title Screen
@@ -386,6 +390,16 @@
           Enter The Arena →
         </button>
       </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY 0B: BLUE PRESENTER STANDBY SCREEN (EMPTY BLUE + BIG LOGO)   -->
+    <!-- =================================================================== -->
+    <div id="standbyLogoOverlay" onclick="togglePresenterStandby(false)"
+      class="hidden fixed inset-0 z-[55] studio-backdrop flex items-center justify-center p-8 cursor-pointer">
+      <img id="standbyCustomLogoImg" src="logo.png" alt="THE CHAIRS"
+        class="max-h-[72vh] max-w-[88vw] w-auto object-contain drop-shadow-[0_18px_55px_rgba(0,0,0,0.88)]"
+        onerror="this.onerror = null; this.src = 'https://placehold.co/900x360/071230/FBBF24?text=THE+CHAIRS';" />
     </div>
 
     <!-- =================================================================== -->
@@ -1221,14 +1235,32 @@
       syncControllerUI();
     }
 
+    function togglePresenterStandby(forceShow) {
+      const standby = document.getElementById('standbyLogoOverlay');
+      if (!standby) return;
+      const isCurrentlyHidden = standby.classList.contains('hidden');
+      const shouldShow = typeof forceShow === 'boolean' ? forceShow : isCurrentlyHidden;
+
+      if (shouldShow) {
+        const video = document.getElementById('introLogoVideo');
+        if (video) video.pause();
+        standby.classList.remove('hidden');
+      } else {
+        standby.classList.add('hidden');
+      }
+      syncControllerUI();
+    }
+
     function handleCustomLogoUpload(file) {
       if (!file) return;
       const url = URL.createObjectURL(file);
       activeObjectUrls.push(url);
       const headerImg = document.getElementById('headerCustomLogoImg');
       const splashImg = document.getElementById('splashCustomLogoImg');
+      const standbyImg = document.getElementById('standbyCustomLogoImg');
       if (headerImg) headerImg.src = url;
       if (splashImg) splashImg.src = url;
+      if (standbyImg) standbyImg.src = url;
     }
 
     /**
@@ -2327,6 +2359,9 @@
               <p id="ctrlPhaseLabel" class="text-xs text-slate-400 font-semibold">Phase: MAP • Ready</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+              <button id="ctrlBtnStandby" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 border border-cyan-400/50 text-white text-xs font-bold cursor-pointer">
+                🟦 Presenter Screen (B)
+              </button>
               <button id="ctrlBtnSplash" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-amber-300 text-xs font-bold cursor-pointer">
                 🎬 Title Screen
               </button>
@@ -2535,6 +2570,9 @@
       const btnDemo = byId('ctrlBtnDemo');
       if (btnDemo) btnDemo.onclick = blurAfterClick(() => loadDemoDataset());
 
+      const btnStandby = byId('ctrlBtnStandby');
+      if (btnStandby) btnStandby.onclick = blurAfterClick(() => togglePresenterStandby());
+
       const btnSplash = byId('ctrlBtnSplash');
       if (btnSplash) {
         btnSplash.onclick = blurAfterClick(() => {
@@ -2700,12 +2738,21 @@
 
       const adjacentTargets = getAdjacentOwnerIds(gameState.activeChallengerId);
       const splashVisible = !document.getElementById('introSplashOverlay').classList.contains('hidden');
+      const standbyVisible = !document.getElementById('standbyLogoOverlay').classList.contains('hidden');
 
       roots.forEach((doc) => {
         const byId = (id) => doc.getElementById(id);
 
         const phaseEl = byId('ctrlPhaseLabel');
         if (phaseEl) phaseEl.textContent = `Phase: ${gameState.phase} • ${getActiveOwnerIds().length} Chairs Remaining`;
+
+        const standbyBtn = byId('ctrlBtnStandby');
+        if (standbyBtn) {
+          standbyBtn.textContent = standbyVisible ? '🟦 Hide Presenter Screen (B)' : '🟦 Presenter Screen (B)';
+          standbyBtn.className = standbyVisible
+            ? 'px-3 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 border border-white text-slate-950 text-xs font-black cursor-pointer'
+            : 'px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 border border-cyan-400/50 text-white text-xs font-bold cursor-pointer';
+        }
 
         const splashBtn = byId('ctrlBtnSplash');
         if (splashBtn) splashBtn.textContent = splashVisible ? '🎬 Hide Title Screen' : '🎬 Show Title Screen';
@@ -2878,6 +2925,21 @@
         e.preventDefault();
         openControllerPopup();
         return;
+      }
+
+      if (e.code === 'KeyB') {
+        e.preventDefault();
+        togglePresenterStandby();
+        return;
+      }
+
+      if (e.code === 'Escape') {
+        const standby = document.getElementById('standbyLogoOverlay');
+        if (standby && !standby.classList.contains('hidden')) {
+          e.preventDefault();
+          togglePresenterStandby(false);
+          return;
+        }
       }
 
       if (e.code === 'Enter') {
