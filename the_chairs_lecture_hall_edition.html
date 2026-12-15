@@ -254,6 +254,44 @@
       box-shadow: 0 0 35px rgba(56, 189, 248, 0.5), inset 0 0 20px rgba(56, 189, 248, 0.22);
       border-color: #38BDF8 !important;
     }
+
+    /* Low-Time Heartbeat Visual Pressure (<= 10s & <= 5s) */
+    @keyframes lowTimeCardPulse {
+      0%, 100% {
+        box-shadow: 0 0 26px rgba(239, 68, 68, 0.55), inset 0 0 22px rgba(239, 68, 68, 0.28);
+        border-color: #EF4444;
+      }
+      50% {
+        box-shadow: 0 0 52px rgba(248, 113, 113, 0.95), inset 0 0 36px rgba(239, 68, 68, 0.5);
+        border-color: #FCA5A5;
+      }
+    }
+    .timer-low-time {
+      animation: lowTimeCardPulse 0.9s infinite ease-in-out;
+      border-color: #EF4444 !important;
+    }
+    .timer-low-time-critical {
+      animation: lowTimeCardPulse 0.45s infinite ease-in-out;
+      border-color: #FCA5A5 !important;
+    }
+    @keyframes clockBeat {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.08); }
+    }
+    .clock-low-time {
+      color: #F87171 !important;
+      text-shadow: 0 0 24px rgba(239, 68, 68, 0.8);
+      animation: clockBeat 0.85s infinite ease-in-out;
+    }
+
+    @keyframes boostPopFlash {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 rgba(250, 204, 21, 0); }
+      40% { transform: scale(1.05); box-shadow: 0 0 48px rgba(250, 204, 21, 0.95), inset 0 0 28px rgba(250, 204, 21, 0.45); }
+      100% { transform: scale(1); }
+    }
+    .boost-flash {
+      animation: boostPopFlash 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   </style>
 </head>
 <body class="studio-backdrop flex flex-col justify-between p-4 md:p-5">
@@ -324,11 +362,11 @@
     <!-- =================================================================== -->
     <div id="introSplashOverlay" class="fixed inset-0 z-50 studio-backdrop flex flex-col items-center justify-center p-6 text-center shadow-2xl">
       <div class="mb-4 px-5 py-1.5 rounded-full bg-blue-950/80 border border-amber-400/50 text-amber-300 text-xs md:text-sm font-extrabold tracking-[0.3em] uppercase">
-        Scientific Club Live Tournament
+        NextGen Club Live Tournament
       </div>
 
       <!-- Animated Intro Video (First Interface before Grid View) -->
-      <video id="introLogoVideo" src="logo animated.mp4" autoplay muted loop playsinline
+      <video id="introLogoVideo" src="logo animated.mp4" autoplay loop playsinline
         class="max-h-[60vh] w-auto max-w-[90vw] rounded-2xl object-contain border border-amber-400/35 bg-[#04091A]/70 shadow-[0_12px_45px_rgba(0,0,0,0.9)]"
         onerror="this.classList.add('hidden'); document.getElementById('splashCustomLogoImg').classList.remove('hidden');">
       </video>
@@ -393,7 +431,7 @@
       <div class="flex-1 my-3 grid grid-cols-12 gap-4 items-center min-h-0">
         
         <!-- Left Player: CHALLENGER -->
-        <div id="challengerCard" class="col-span-3 h-full max-h-[360px] rounded-2xl bg-gradient-to-b from-[#0B1E4D] to-[#060F29] border-2 border-blue-500/40 p-4 flex flex-col items-center justify-between transition-all">
+        <div id="challengerCard" class="col-span-3 h-full max-h-[380px] rounded-2xl bg-gradient-to-b from-[#0B1E4D] to-[#060F29] border-2 border-blue-500/40 p-4 flex flex-col items-center justify-between transition-all">
           <div class="text-center">
             <span class="inline-block px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-widest mb-1">
               Challenger
@@ -404,9 +442,12 @@
             <div id="duelChallengerTerritory" class="text-xs text-blue-200 font-semibold mt-0.5">
               1 Chair
             </div>
+            <div id="duelChallengerBoostBadge" class="hidden mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-yellow-400/20 border border-yellow-300 text-yellow-200 text-[11px] font-black tracking-wider uppercase">
+              ⚡ +5s BOOST READY
+            </div>
           </div>
 
-          <div id="duelChallengerClock" class="font-display text-6xl md:text-8xl font-black tracking-tight text-amber-400 tabular-nums">
+          <div id="duelChallengerClock" class="font-display text-6xl md:text-8xl font-black tracking-tight text-amber-400 tabular-nums transition-transform">
             45
           </div>
 
@@ -434,7 +475,7 @@
         </div>
 
         <!-- Right Player: DEFENDER -->
-        <div id="defenderCard" class="col-span-3 h-full max-h-[360px] rounded-2xl bg-gradient-to-b from-[#0B1E4D] to-[#060F29] border-2 border-blue-500/40 p-4 flex flex-col items-center justify-between transition-all">
+        <div id="defenderCard" class="col-span-3 h-full max-h-[380px] rounded-2xl bg-gradient-to-b from-[#0B1E4D] to-[#060F29] border-2 border-blue-500/40 p-4 flex flex-col items-center justify-between transition-all">
           <div class="text-center">
             <span class="inline-block px-3 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-widest mb-1">
               Defender
@@ -445,9 +486,12 @@
             <div id="duelDefenderTerritory" class="text-xs text-blue-200 font-semibold mt-0.5">
               1 Chair
             </div>
+            <div id="duelDefenderBoostBadge" class="hidden mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-yellow-400/20 border border-yellow-300 text-yellow-200 text-[11px] font-black tracking-wider uppercase">
+              ⚡ +5s BOOST READY
+            </div>
           </div>
 
-          <div id="duelDefenderClock" class="font-display text-6xl md:text-8xl font-black tracking-tight text-cyan-400 tabular-nums">
+          <div id="duelDefenderClock" class="font-display text-6xl md:text-8xl font-black tracking-tight text-cyan-400 tabular-nums transition-transform">
             45
           </div>
 
@@ -493,6 +537,9 @@
       </span>
       <span class="flex items-center gap-2">
         <span class="w-3 h-3 rounded-sm border-2 border-cyan-400 inline-block shadow-[0_0_8px_#38BDF8]"></span> Valid Adjacent Targets
+      </span>
+      <span class="hidden md:flex items-center gap-1.5 text-yellow-300 font-semibold">
+        <span>⚡</span> +5s Time Boost (3-Win Streak)
       </span>
     </div>
     <div id="footerStats" class="font-bold text-amber-300">
@@ -548,7 +595,11 @@
       ROUND_SECONDS: 45,           // Starting clock time in seconds for each player
       CORRECT_PAUSE_MS: 1000,      // 1 second pause showing correct answer in center
       WRONG_PENALTY_MS: 3000,      // 3 seconds penalty showing wrong answer in red while clock runs
-      COUNTDOWN_FROM: 3            // 3 - 2 - 1 pre-round countdown
+      COUNTDOWN_FROM: 3,           // 3 - 2 - 1 pre-round countdown
+      LOW_TIME_THRESHOLD: 10,      // Seconds remaining when heartbeat & visual pressure begin
+      CRITICAL_TIME_THRESHOLD: 5,  // Seconds remaining when urgent double-beat begins
+      TIME_BOOST_SECONDS: 5,       // Extra seconds granted when activating a Time Boost
+      TIME_BOOST_STREAK: 3         // Consecutive wins required to earn a Time Boost
     };
 
     /**
@@ -804,6 +855,68 @@
           osc.stop(now + i * 0.11 + 0.75);
         });
       }
+
+      playHeartbeat(critical = false) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const beats = critical ? [0, 0.14] : [0];
+        beats.forEach((offset, idx) => {
+          // Low-frequency thump ("lub-dub")
+          const subOsc = this.ctx.createOscillator();
+          const subGain = this.ctx.createGain();
+          subOsc.type = 'sine';
+          subOsc.frequency.setValueAtTime(idx === 0 ? 78 : 64, now + offset);
+          subOsc.frequency.exponentialRampToValueAtTime(38, now + offset + 0.14);
+
+          subGain.gain.setValueAtTime(0.001, now + offset);
+          subGain.gain.linearRampToValueAtTime(critical ? 0.34 : 0.24, now + offset + 0.015);
+          subGain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.17);
+
+          subOsc.connect(subGain);
+          subGain.connect(this.ctx.destination);
+          subOsc.start(now + offset);
+          subOsc.stop(now + offset + 0.19);
+        });
+
+        // Crisp high clock tick layered on top
+        const tickOsc = this.ctx.createOscillator();
+        const tickGain = this.ctx.createGain();
+        tickOsc.type = 'triangle';
+        tickOsc.frequency.setValueAtTime(critical ? 1020 : 760, now);
+        tickGain.gain.setValueAtTime(0.001, now);
+        tickGain.gain.exponentialRampToValueAtTime(critical ? 0.18 : 0.12, now + 0.01);
+        tickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+
+        tickOsc.connect(tickGain);
+        tickGain.connect(this.ctx.destination);
+        tickOsc.start(now);
+        tickOsc.stop(now + 0.12);
+      }
+
+      playBoost() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const notes = [587.33, 880.0, 1174.66];
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.055);
+          gain.gain.setValueAtTime(0.001, now + i * 0.055);
+          gain.gain.linearRampToValueAtTime(0.24, now + i * 0.055 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.45);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + i * 0.055);
+          osc.stop(now + i * 0.055 + 0.48);
+        });
+      }
     }
 
     const soundFX = new SoundEngine();
@@ -829,6 +942,8 @@
         totalImages: 0
       },
       cells: [],
+      ownerStreaks: {}, // { [ownerId]: consecutiveWins }
+      ownerBoosts: {},  // { [ownerId]: availablePlus5BoostCount }
       activeChallengerId: null,
       activeDefenderId: null,
       rouletteHighlightId: null,
@@ -842,6 +957,10 @@
         activeTurn: 'CHALLENGER',
         challengerTime: GAME_CONFIG.ROUND_SECONDS,
         defenderTime: GAME_CONFIG.ROUND_SECONDS,
+        challengerHasBoost: false,
+        defenderHasBoost: false,
+        challengerBoostUsed: false,
+        defenderBoostUsed: false,
         isPaused: false,
         isFeedbackLock: false,
         feedbackType: null,
@@ -887,6 +1006,8 @@
         const snapshot = {
           displayLanguage: gameState.displayLanguage,
           categoryOrder: gameState.categoryOrder,
+          ownerStreaks: gameState.ownerStreaks,
+          ownerBoosts: gameState.ownerBoosts,
           activeChallengerId: gameState.activeChallengerId,
           activeDefenderId: gameState.activeDefenderId,
           lastWinnerId: gameState.lastWinnerId,
@@ -924,6 +1045,8 @@
           gameState.cells[idx].color = sc.color || gameState.cells[idx].color;
         });
 
+        gameState.ownerStreaks = (saved.ownerStreaks && typeof saved.ownerStreaks === 'object') ? saved.ownerStreaks : {};
+        gameState.ownerBoosts = (saved.ownerBoosts && typeof saved.ownerBoosts === 'object') ? saved.ownerBoosts : {};
         gameState.activeChallengerId = saved.activeChallengerId || null;
         gameState.activeDefenderId = saved.activeDefenderId || null;
         gameState.lastWinnerId = saved.lastWinnerId || null;
@@ -952,6 +1075,8 @@
       document.getElementById('winnerOverlay').classList.add('hidden');
 
       gameState.phase = 'MAP';
+      gameState.ownerStreaks = {};
+      gameState.ownerBoosts = {};
       gameState.activeChallengerId = null;
       gameState.activeDefenderId = null;
       gameState.lastWinnerId = null;
@@ -1036,8 +1161,12 @@
       if (show) {
         splash.classList.remove('hidden');
         if (video && !video.classList.contains('hidden')) {
+          video.muted = false;
           video.currentTime = 0;
-          video.play().catch(() => {});
+          video.play().catch(() => {
+            video.muted = true;
+            video.play().catch(() => {});
+          });
         }
       } else {
         splash.classList.add('hidden');
@@ -1047,6 +1176,7 @@
     }
 
     function playIntroVideoWithSound() {
+      soundFX.init();
       const video = document.getElementById('introLogoVideo');
       const btn = document.getElementById('btnIntroVideoSound');
       if (!video) return;
@@ -1054,6 +1184,35 @@
       video.currentTime = 0;
       video.play().catch(() => {});
       if (btn) btn.textContent = '↺ Replay Intro Video';
+    }
+
+    function initDefaultAudioAndIntro() {
+      soundFX.muted = false;
+      soundFX.init();
+      const video = document.getElementById('introLogoVideo');
+      const btn = document.getElementById('btnIntroVideoSound');
+      if (video && !video.classList.contains('hidden')) {
+        video.muted = false;
+        video.play().then(() => {
+          if (btn) btn.textContent = '↺ Replay Intro Video';
+        }).catch(() => {
+          // Browser blocked unmuted autoplay before first gesture: start muted, then unmute on first click/key
+          video.muted = true;
+          video.play().catch(() => {});
+        });
+      }
+
+      const unlockAudioOnFirstGesture = () => {
+        soundFX.init();
+        if (video && video.muted && !document.getElementById('introSplashOverlay').classList.contains('hidden')) {
+          video.muted = false;
+          if (btn) btn.textContent = '↺ Replay Intro Video';
+        }
+        window.removeEventListener('pointerdown', unlockAudioOnFirstGesture);
+        window.removeEventListener('keydown', unlockAudioOnFirstGesture);
+      };
+      window.addEventListener('pointerdown', unlockAudioOnFirstGesture, { once: true });
+      window.addEventListener('keydown', unlockAudioOnFirstGesture, { once: true });
     }
 
     function toggleAudioMute() {
@@ -1475,12 +1634,24 @@
           : `${(1 / GAME_CONFIG.ROWS) * 86}%`;
 
         const isMulti = stats.count > 1;
+        const boostCount = gameState.ownerBoosts[ownerId] || 0;
+        const streakCount = gameState.ownerStreaks[ownerId] || 0;
         const titleSize = isMulti
           ? 'clamp(0.85rem, 1.5vw, 1.45rem)'
           : 'clamp(0.62rem, 0.95vw, 0.92rem)';
 
+        const statusPills = [];
+        if (isMulti) {
+          statusPills.push(`<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] md:text-xs tracking-wider uppercase shadow">CHAIR #${ownerId} • ${stats.count} SEATS</span>`);
+        }
+        if (boostCount > 0) {
+          statusPills.push(`<span class="px-2 py-0.5 rounded-full bg-yellow-300 text-slate-950 font-black text-[10px] tracking-wider uppercase shadow">⚡ +5s</span>`);
+        } else if (streakCount === GAME_CONFIG.TIME_BOOST_STREAK - 1) {
+          statusPills.push(`<span class="px-1.5 py-0.5 rounded-full bg-orange-500/90 text-white font-black text-[9px] tracking-wider uppercase shadow">🔥 ${streakCount}/${GAME_CONFIG.TIME_BOOST_STREAK}</span>`);
+        }
+
         badge.innerHTML = `
-          ${isMulti ? `<div class="px-2 py-0.5 mb-1 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] md:text-xs tracking-wider uppercase shadow">CHAIR #${ownerId} • ${stats.count} SEATS</div>` : ''}
+          ${statusPills.length > 0 ? `<div class="flex flex-wrap items-center justify-center gap-1 mb-1">${statusPills.join('')}</div>` : ''}
           <div style="font-size:${titleSize}; line-height:1.15;" class="font-display font-extrabold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] line-clamp-2 px-1" dir="auto">
             ${escapeHTML(stats.category)}
           </div>
@@ -1587,6 +1758,9 @@
       // Unbiased Fisher-Yates shuffle for this duel
       const shuffled = shuffleArray(pool);
 
+      const cBoostReady = (gameState.ownerBoosts[gameState.activeChallengerId] || 0) > 0;
+      const dBoostReady = (gameState.ownerBoosts[gameState.activeDefenderId] || 0) > 0;
+
       gameState.phase = 'COUNTDOWN';
       gameState.duel = {
         categoryKey,
@@ -1596,6 +1770,10 @@
         activeTurn: 'CHALLENGER',
         challengerTime: GAME_CONFIG.ROUND_SECONDS,
         defenderTime: GAME_CONFIG.ROUND_SECONDS,
+        challengerHasBoost: cBoostReady,
+        defenderHasBoost: dBoostReady,
+        challengerBoostUsed: false,
+        defenderBoostUsed: false,
         isPaused: false,
         isFeedbackLock: false,
         feedbackType: null,
@@ -1654,15 +1832,117 @@
       document.getElementById('duelDefenderChair').textContent = `Chair #${dStats.ownerId}`;
       document.getElementById('duelDefenderTerritory').textContent = `${dStats.count} ${dStats.count === 1 ? 'Chair' : 'Chairs'}`;
 
+      document.getElementById('duelChallengerClock').textContent = Math.ceil(duel.challengerTime);
+      document.getElementById('duelDefenderClock').textContent = Math.ceil(duel.defenderTime);
+
       document.getElementById('duelWordFeedbackOverlay').classList.add('hidden');
       document.getElementById('duelOverlay').classList.remove('hidden');
 
+      updateDuelBoostBadges();
       loadCurrentDuelClue();
       updateDuelTurnHighlight();
+      updateDuelPressureVisuals();
       syncControllerUI();
 
       if (duelTimerInterval) clearInterval(duelTimerInterval);
       duelTimerInterval = setInterval(tickDuelClock, 50);
+    }
+
+    function updateDuelBoostBadges() {
+      const duel = gameState.duel;
+      const cBadge = document.getElementById('duelChallengerBoostBadge');
+      const dBadge = document.getElementById('duelDefenderBoostBadge');
+
+      if (cBadge) {
+        if (duel.challengerBoostUsed) {
+          cBadge.textContent = '⚡ +5s BOOST USED';
+          cBadge.className = 'mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-400 text-[11px] font-black tracking-wider uppercase';
+        } else if (duel.challengerHasBoost) {
+          cBadge.textContent = '⚡ +5s BOOST READY';
+          cBadge.className = 'mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-yellow-400/20 border border-yellow-300 text-yellow-200 text-[11px] font-black tracking-wider uppercase';
+        } else {
+          cBadge.className = 'hidden';
+        }
+      }
+
+      if (dBadge) {
+        if (duel.defenderBoostUsed) {
+          dBadge.textContent = '⚡ +5s BOOST USED';
+          dBadge.className = 'mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-slate-400 text-[11px] font-black tracking-wider uppercase';
+        } else if (duel.defenderHasBoost) {
+          dBadge.textContent = '⚡ +5s BOOST READY';
+          dBadge.className = 'mt-1.5 inline-block px-2.5 py-0.5 rounded-full bg-yellow-400/20 border border-yellow-300 text-yellow-200 text-[11px] font-black tracking-wider uppercase';
+        } else {
+          dBadge.className = 'hidden';
+        }
+      }
+    }
+
+    function updateDuelPressureVisuals() {
+      const duel = gameState.duel;
+      const cCard = document.getElementById('challengerCard');
+      const dCard = document.getElementById('defenderCard');
+      const cClock = document.getElementById('duelChallengerClock');
+      const dClock = document.getElementById('duelDefenderClock');
+      if (!cCard || !dCard || !cClock || !dClock) return;
+
+      const cSec = Math.ceil(duel.challengerTime);
+      const dSec = Math.ceil(duel.defenderTime);
+      const cActiveLow = gameState.phase === 'DUEL' && duel.activeTurn === 'CHALLENGER' && cSec > 0 && cSec <= GAME_CONFIG.LOW_TIME_THRESHOLD;
+      const dActiveLow = gameState.phase === 'DUEL' && duel.activeTurn === 'DEFENDER' && dSec > 0 && dSec <= GAME_CONFIG.LOW_TIME_THRESHOLD;
+
+      cCard.classList.toggle('timer-low-time', cActiveLow && cSec > GAME_CONFIG.CRITICAL_TIME_THRESHOLD);
+      cCard.classList.toggle('timer-low-time-critical', cActiveLow && cSec <= GAME_CONFIG.CRITICAL_TIME_THRESHOLD);
+      cClock.classList.toggle('clock-low-time', cActiveLow);
+
+      dCard.classList.toggle('timer-low-time', dActiveLow && dSec > GAME_CONFIG.CRITICAL_TIME_THRESHOLD);
+      dCard.classList.toggle('timer-low-time-critical', dActiveLow && dSec <= GAME_CONFIG.CRITICAL_TIME_THRESHOLD);
+      dClock.classList.toggle('clock-low-time', dActiveLow);
+    }
+
+    function activateTimeBoost(side) {
+      if (gameState.phase !== 'DUEL') return;
+      const duel = gameState.duel;
+
+      const isChallenger = side === 'CHALLENGER';
+      const hasBoost = isChallenger ? duel.challengerHasBoost : duel.defenderHasBoost;
+      const alreadyUsed = isChallenger ? duel.challengerBoostUsed : duel.defenderBoostUsed;
+      const ownerId = isChallenger ? gameState.activeChallengerId : gameState.activeDefenderId;
+      if (!hasBoost || alreadyUsed || !ownerId) return;
+
+      if (isChallenger) {
+        duel.challengerBoostUsed = true;
+        duel.challengerHasBoost = false;
+        duel.challengerTime += GAME_CONFIG.TIME_BOOST_SECONDS;
+      } else {
+        duel.defenderBoostUsed = true;
+        duel.defenderHasBoost = false;
+        duel.defenderTime += GAME_CONFIG.TIME_BOOST_SECONDS;
+      }
+
+      const remainingBoosts = Math.max(0, (gameState.ownerBoosts[ownerId] || 1) - 1);
+      if (remainingBoosts > 0) {
+        gameState.ownerBoosts[ownerId] = remainingBoosts;
+      } else {
+        delete gameState.ownerBoosts[ownerId];
+      }
+
+      duel.lastLowTimeBeepSec = null;
+      soundFX.playBoost();
+
+      const card = document.getElementById(isChallenger ? 'challengerCard' : 'defenderCard');
+      if (card) {
+        card.classList.remove('boost-flash');
+        void card.offsetWidth;
+        card.classList.add('boost-flash');
+      }
+
+      document.getElementById('duelChallengerClock').textContent = Math.ceil(duel.challengerTime);
+      document.getElementById('duelDefenderClock').textContent = Math.ceil(duel.defenderTime);
+      updateDuelBoostBadges();
+      updateDuelPressureVisuals();
+      saveTournamentState();
+      syncControllerUI();
     }
 
     function preloadUpcomingClues(startIndex, count = 3) {
@@ -1717,6 +1997,7 @@
         cBadge.className = 'w-full py-1.5 rounded-xl bg-slate-800 text-slate-400 font-black text-center text-xs md:text-sm uppercase tracking-wider';
         cBadge.textContent = 'WAITING';
       }
+      updateDuelPressureVisuals();
     }
 
     function tickDuelClock() {
@@ -1740,15 +2021,16 @@
 
       document.getElementById('duelChallengerClock').textContent = Math.ceil(duel.challengerTime);
       document.getElementById('duelDefenderClock').textContent = Math.ceil(duel.defenderTime);
+      updateDuelPressureVisuals();
       syncControllerClocksOnly();
 
       const activeSec = Math.ceil(
         duel.activeTurn === 'CHALLENGER' ? duel.challengerTime : duel.defenderTime
       );
-      if (activeSec > 0 && activeSec <= 10 && duel.lastLowTimeBeepSec !== activeSec) {
+      if (activeSec > 0 && activeSec <= GAME_CONFIG.LOW_TIME_THRESHOLD && duel.lastLowTimeBeepSec !== activeSec) {
         duel.lastLowTimeBeepSec = activeSec;
-        soundFX.playTick(false);
-      } else if (activeSec > 10) {
+        soundFX.playHeartbeat(activeSec <= GAME_CONFIG.CRITICAL_TIME_THRESHOLD);
+      } else if (activeSec > GAME_CONFIG.LOW_TIME_THRESHOLD) {
         duel.lastLowTimeBeepSec = null;
       }
 
@@ -1769,6 +2051,7 @@
       }
       document.getElementById('duelChallengerClock').textContent = Math.ceil(duel.challengerTime);
       document.getElementById('duelDefenderClock').textContent = Math.ceil(duel.defenderTime);
+      updateDuelPressureVisuals();
       syncControllerClocksOnly();
     }
 
@@ -1931,10 +2214,23 @@
         }
       });
 
+      delete gameState.ownerStreaks[loserId];
+      delete gameState.ownerBoosts[loserId];
+      const nextStreak = (gameState.ownerStreaks[winnerId] || 0) + 1;
+      let earnedBoostNow = false;
+      if (nextStreak >= GAME_CONFIG.TIME_BOOST_STREAK && !(gameState.ownerBoosts[winnerId] > 0)) {
+        gameState.ownerBoosts[winnerId] = 1;
+        gameState.ownerStreaks[winnerId] = 0;
+        earnedBoostNow = true;
+      } else {
+        gameState.ownerStreaks[winnerId] = nextStreak;
+      }
+
       document.getElementById('duelOverlay').classList.add('hidden');
       document.getElementById('winnerHeadline').textContent = `CHAIR #${winnerId} WINS!`;
       document.getElementById('winnerSubheadline').textContent =
-        `Conquers Chair #${loserId}'s territory${!challengerWon ? ` and inherits "${inheritedCategoryLabel}"` : ''}!`;
+        `Conquers Chair #${loserId}'s territory${!challengerWon ? ` and inherits "${inheritedCategoryLabel}"` : ''}!` +
+        (earnedBoostNow ? ` ⚡ UNLOCKED +${GAME_CONFIG.TIME_BOOST_SECONDS}s TIME BOOST!` : '');
 
       const winnerOverlay = document.getElementById('winnerOverlay');
       winnerOverlay.classList.remove('hidden');
@@ -2001,7 +2297,12 @@
         postDuelTimeout = null;
       }
       document.getElementById('winnerOverlay').classList.add('hidden');
+      if (gameState.lastWinnerId) {
+        gameState.ownerStreaks[gameState.lastWinnerId] = 0;
+      }
       gameState.phase = 'MAP';
+      gameState.ownerStreaks = {};
+      gameState.ownerBoosts = {};
       gameState.activeChallengerId = null;
       gameState.activeDefenderId = null;
       document.getElementById('stagePromptPill').textContent =
@@ -2145,8 +2446,18 @@
               </button>
             </div>
 
-            <!-- Live Safety Controls -->
-            <div class="grid grid-cols-3 gap-2 pt-1">
+            <!-- Live Safety & Time Boost Controls -->
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button id="ctrlBtnBoostChallenger"
+                class="py-2 px-2 rounded-lg bg-yellow-500/20 hover:bg-yellow-500/30 border border-yellow-400/60 disabled:opacity-35 disabled:cursor-not-allowed text-yellow-200 font-black text-xs cursor-pointer transition">
+                ⚡ Challenger +5s Boost (1)
+              </button>
+              <button id="ctrlBtnBoostDefender"
+                class="py-2 px-2 rounded-lg bg-yellow-500/20 hover:bg-yellow-500/30 border border-yellow-400/60 disabled:opacity-35 disabled:cursor-not-allowed text-yellow-200 font-black text-xs cursor-pointer transition">
+                ⚡ Defender +5s Boost (2)
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
               <button id="ctrlBtnUndoJudge"
                 class="py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-amber-300 font-bold text-xs cursor-pointer">
                 ↩ Undo Last Call
@@ -2270,6 +2581,12 @@
 
       const btnSub2s = byId('ctrlBtnSub2s');
       if (btnSub2s) btnSub2s.onclick = blurAfterClick(() => adjustActiveClock(-2));
+
+      const btnBoostC = byId('ctrlBtnBoostChallenger');
+      if (btnBoostC) btnBoostC.onclick = blurAfterClick(() => activateTimeBoost('CHALLENGER'));
+
+      const btnBoostD = byId('ctrlBtnBoostDefender');
+      if (btnBoostD) btnBoostD.onclick = blurAfterClick(() => activateTimeBoost('DEFENDER'));
 
       const btnStay = byId('ctrlBtnStayAttack');
       if (btnStay) btnStay.onclick = blurAfterClick(() => postDuelContinueAttacking());
@@ -2440,9 +2757,10 @@
             }
 
             btn.className = cls;
-            btn.title = `Chair #${cell.chairNumber} (Owner: #${cell.ownerId} — ${catLabel} • ${catCount} images)`;
+            btn.title = `Chair #${cell.chairNumber} (Owner: #${cell.ownerId} — ${catLabel} • ${catCount} images${(gameState.ownerBoosts[cell.ownerId] || 0) > 0 ? ' • ⚡+5s Boost' : ''})`;
             const baseLabel = cell.ownerId === cell.chairNumber ? `#${cell.chairNumber}` : `#${cell.chairNumber}→#${cell.ownerId}`;
-            btn.textContent = catCount > 0 ? baseLabel : `${baseLabel}·0`;
+            const boostSuffix = (gameState.ownerBoosts[cell.ownerId] || 0) > 0 ? '⚡' : '';
+            btn.textContent = catCount > 0 ? `${baseLabel}${boostSuffix}` : `${baseLabel}${boostSuffix}·0`;
             btn.onclick = () => {
               if (gameState.phase !== 'MAP') return;
               if (!gameState.activeChallengerId) {
@@ -2518,6 +2836,21 @@
           undoBtn.disabled = gameState.phase !== 'DUEL' || !duel.undoSnapshot;
         }
 
+        const boostCBtn = byId('ctrlBtnBoostChallenger');
+        if (boostCBtn) {
+          boostCBtn.disabled = gameState.phase !== 'DUEL' || !duel.challengerHasBoost || duel.challengerBoostUsed;
+          boostCBtn.textContent = duel.challengerBoostUsed
+            ? '⚡ Challenger Boost Used'
+            : (duel.challengerHasBoost ? '⚡ Challenger +5s Boost (1)' : 'Challenger: No Boost');
+        }
+        const boostDBtn = byId('ctrlBtnBoostDefender');
+        if (boostDBtn) {
+          boostDBtn.disabled = gameState.phase !== 'DUEL' || !duel.defenderHasBoost || duel.defenderBoostUsed;
+          boostDBtn.textContent = duel.defenderBoostUsed
+            ? '⚡ Defender Boost Used'
+            : (duel.defenderHasBoost ? '⚡ Defender +5s Boost (2)' : 'Defender: No Boost');
+        }
+
         // Post-Duel Controls State
         const stayBtn = byId('ctrlBtnStayAttack');
         const retBtn = byId('ctrlBtnReturnFloor');
@@ -2570,14 +2903,21 @@
         } else if (e.code === 'Backspace' || e.code === 'KeyP') {
           e.preventDefault();
           revokeWrongAnswer();
+        } else if (e.code === 'Digit1') {
+          e.preventDefault();
+          activateTimeBoost('CHALLENGER');
+        } else if (e.code === 'Digit2') {
+          e.preventDefault();
+          activateTimeBoost('DEFENDER');
         }
       }
     }
 
     window.addEventListener('keydown', handleOperatorKeydown);
 
-    // Boot: show animated logo video first & auto-load game_assets/ in the background
+    // Boot: show animated logo video first with sound & auto-load game_assets/ in the background
     window.addEventListener('DOMContentLoaded', () => {
+      initDefaultAudioAndIntro();
       loadGameAssetsAuto(false);
     });
   </script>
