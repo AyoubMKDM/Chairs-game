@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE CHAIRS — Scientific Club Edition</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets_manifest.js" onerror="/* Optional fallback when running via local server */"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #040814;
+      --bg-panel: #0A1329;
+      --royal-blue: #0B2569;
+      --electric-blue: #1D4ED8;
+      --accent-gold: #F59E0B;
+      --accent-gold-bright: #FDE047;
+      --accent-cyan: #38BDF8;
+      --accent-emerald: #10B981;
+      --accent-crimson: #EF4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-deep);
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Royal Blue & Gold Studio Stage Backdrop */
+    .studio-backdrop {
+      background:
+        conic-gradient(from 165deg at 22% -5%, transparent 0deg, rgba(37, 99, 235, 0.22) 12deg, transparent 24deg),
+        conic-gradient(from 172deg at 38% -5%, transparent 0deg, rgba(59, 130, 246, 0.26) 10deg, transparent 20deg),
+        conic-gradient(from 176deg at 50% -5%, transparent 0deg, rgba(96, 165, 250, 0.28) 12deg, transparent 24deg),
+        conic-gradient(from 180deg at 62% -5%, transparent 0deg, rgba(59, 130, 246, 0.26) 10deg, transparent 20deg),
+        conic-gradient(from 188deg at 78% -5%, transparent 0deg, rgba(37, 99, 235, 0.22) 12deg, transparent 24deg),
+        radial-gradient(ellipse 75% 24% at 50% 98%, rgba(245, 158, 11, 0.28) 0%, rgba(29, 78, 216, 0.18) 45%, transparent 80%),
+        radial-gradient(circle at 50% 42%, #0B1D4D 0%, #050B1F 68%, #02040C 100%);
+    }
+
+    /* Gold-trimmed Studio Stage Arch Frame around the 4x8 Grid */
+    .chairs-stage-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(6, 14, 38, 0.94) 0%, rgba(4, 9, 24, 0.98) 100%);
+      border-radius: 22px;
+      padding: 14px;
+      border: 2px solid rgba(251, 191, 36, 0.65);
+      box-shadow:
+        0 0 0 1px rgba(59, 130, 246, 0.35),
+        0 0 40px rgba(245, 158, 11, 0.2),
+        0 25px 60px -15px rgba(0, 0, 0, 0.9),
+        inset 0 0 40px rgba(29, 78, 216, 0.3);
+    }
+
+    .floor-grid {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* Individual Chamfered Royal Blue & Gold Chair Card */
+    .floor-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #103496 0%, #081A52 52%, #050F33 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(147, 197, 253, 0.45),
+        inset 0 -2px 8px rgba(0, 0, 0, 0.65),
+        0 4px 12px rgba(0, 0, 0, 0.45);
+      transition:
+        background 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.4s ease,
+        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color 0.35s ease;
+      overflow: hidden;
+    }
+
+    /* Diagonal glossy sheen inside each chair slot */
+    .floor-cell::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 45%, transparent 46%);
+      pointer-events: none;
+    }
+
+    /* Top-left angled gold/navy number tab matching the designer mockup */
+    .chair-corner-tab {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 2px 12px 3px 9px;
+      background: linear-gradient(180deg, #07112B 0%, #0E2257 100%);
+      border-right: 1.5px solid #FBBF24;
+      border-bottom: 1.5px solid #FBBF24;
+      border-bottom-right-radius: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-style: italic;
+      color: #FFFFFF;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+      z-index: 5;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Unified Territory Center Label Overlay */
+    .territory-center-badge {
+      position: absolute;
+      z-index: 15;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      padding: 4px 6px;
+      border-radius: 10px;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    /* Smooth Conquest Wave Animation */
+    @keyframes conquerMergeWave {
+      0% {
+        transform: scale(0.92);
+        filter: brightness(2.0);
+      }
+      50% {
+        transform: scale(1.03);
+        filter: brightness(1.45);
+      }
+      100% {
+        transform: scale(1);
+        filter: brightness(1);
+      }
+    }
+
+    .cell-conquered-anim {
+      animation: conquerMergeWave 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 12;
+    }
+
+    /* Active Challenger Gold Pulse */
+    @keyframes challengerPulse {
+      0%, 100% {
+        filter: brightness(1.15);
+        box-shadow: 0 0 18px rgba(251, 191, 36, 0.55), inset 0 0 16px rgba(251, 191, 36, 0.35);
+      }
+      50% {
+        filter: brightness(1.4);
+        box-shadow: 0 0 32px rgba(253, 224, 71, 0.95), inset 0 0 26px rgba(253, 224, 71, 0.6);
+      }
+    }
+    .state-challenger {
+      animation: challengerPulse 1.3s infinite ease-in-out;
+      z-index: 10;
+    }
+
+    /* Adjacent Target Cyan/Electric Pulse */
+    @keyframes adjacentPulse {
+      0%, 100% {
+        box-shadow: inset 0 0 0 2px rgba(56, 189, 248, 0.85), 0 0 14px rgba(56, 189, 248, 0.45);
+      }
+      50% {
+        box-shadow: inset 0 0 0 4px rgba(125, 211, 252, 1), 0 0 28px rgba(56, 189, 248, 0.85);
+      }
+    }
+    .state-adjacent {
+      animation: adjacentPulse 1.15s infinite ease-in-out;
+      z-index: 9;
+    }
+
+    /* Randomizer Roulette Flash */
+    .state-roulette {
+      filter: brightness(1.9) saturate(1.4) !important;
+      box-shadow: inset 0 0 0 3px #FDE047, 0 0 32px rgba(251, 191, 36, 0.95) !important;
+      z-index: 14;
+    }
+
+    /* Countdown Number Pop Animation */
+    @keyframes countdownPop {
+      0% {
+        transform: scale(0.35);
+        opacity: 0;
+      }
+      35% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+      80% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0.92);
+        opacity: 0.85;
+      }
+    }
+    .countdown-digit {
+      animation: countdownPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Feedback Banner Pop (Correct / Wrong Word Reveal) */
+    @keyframes feedbackPop {
+      0% {
+        transform: scale(0.75) translateY(12px);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+    .feedback-banner-anim {
+      animation: feedbackPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Active Player Timer Glow */
+    .timer-active-challenger {
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.5), inset 0 0 20px rgba(245, 158, 11, 0.22);
+      border-color: #FBBF24 !important;
+    }
+    .timer-active-defender {
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.5), inset 0 0 20px rgba(56, 189, 248, 0.22);
+      border-color: #38BDF8 !important;
+    }
+  </style>
+</head>
+<body class="studio-backdrop flex flex-col justify-between p-4 md:p-5">
+
+  <!-- ===================================================================== -->
+  <!-- TOP HEADER BAR (PROJECTOR VIEW WITH THE CHAIRS EMBLEM)                -->
+  <!-- ===================================================================== -->
+  <header class="flex items-center justify-between gap-4 pb-2 shrink-0">
+    <div class="flex items-center gap-3.5">
+      <!-- Official Game Logo (logo.png) -->
+      <div id="headerLogoWrapper" class="flex items-center">
+        <img id="headerCustomLogoImg" src="logo.png" alt="THE CHAIRS"
+          class="h-12 md:h-14 w-auto object-contain drop-shadow-[0_0_14px_rgba(245,158,11,0.45)]"
+          onerror="this.onerror = null; this.src = 'https://placehold.co/320x120/071230/FBBF24?text=THE+CHAIRS';" />
+      </div>
+
+      <div class="hidden lg:flex flex-col">
+        <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Scientific Club Edition</span>
+        <span id="headerStatusSubtitle" class="text-sm text-blue-200 font-medium">32 Chairs • Ready for Setup</span>
+      </div>
+    </div>
+
+    <!-- Live Stage Status Pill -->
+    <div id="stagePromptPill" class="px-5 py-2 rounded-full bg-[#071230]/90 border border-amber-400/40 text-sm md:text-base font-bold tracking-wide text-amber-100 shadow-[0_0_15px_rgba(0,0,0,0.6)]">
+      Open Controller Window to Load Categories &amp; Start
+    </div>
+
+    <!-- Control Launchers -->
+    <div class="flex items-center gap-2">
+      <button id="btnToggleTitleScreen" onclick="toggleIntroSplash(true)" title="Show THE CHAIRS Title Screen"
+        class="px-3.5 py-2 rounded-xl bg-[#0B1C47]/90 hover:bg-blue-900 border border-amber-400/40 text-sm font-bold text-amber-300 transition cursor-pointer">
+        🎬 Title Screen
+      </button>
+      <button id="btnToggleMute" onclick="toggleAudioMute()" title="Toggle Sound Effects"
+        class="px-3.5 py-2 rounded-xl bg-[#0B1C47]/90 hover:bg-blue-900 border border-blue-400/30 text-sm font-semibold text-blue-100 transition cursor-pointer">
+        🔊 Sound ON
+      </button>
+      <button id="btnOpenController" onclick="openControllerPopup()"
+        class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-sm shadow-lg shadow-amber-950/50 border border-amber-200/60 transition cursor-pointer flex items-center gap-2">
+        <span>🎛️ Controller</span>
+        <kbd class="hidden md:inline-block text-xs px-1.5 py-0.5 rounded bg-black/20 border border-black/30 text-slate-950">C</kbd>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN STAGE: 4x8 GOLD & ROYAL BLUE TERRITORY MAP (PROJECTOR VIEW)      -->
+  <!-- ===================================================================== -->
+  <main class="relative flex-1 w-full min-h-0 flex flex-col items-center justify-center">
+
+    <!-- Golden Champion Throne Crown above the Grid -->
+    <div class="mb-[-4px] z-20 px-6 py-1 rounded-t-2xl bg-gradient-to-b from-amber-400/25 to-[#071333] border-t-2 border-x-2 border-amber-400/70 flex items-center gap-2 shadow-[0_-4px_20px_rgba(245,158,11,0.25)]">
+      <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M7 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6.1a3.001 3.001 0 0 1 2 2.83V17a1 1 0 0 1-1 1h-1v3a1 1 0 1 1-2 0v-3H9v3a1 1 0 1 1-2 0v-3H6a1 1 0 0 1-1-1v-4.07A3.001 3.001 0 0 1 7 10.1V4z"/>
+      </svg>
+      <span class="text-[11px] font-black tracking-[0.25em] text-amber-300 uppercase">THE THRONE</span>
+    </div>
+
+    <div class="chairs-stage-frame flex-1 min-h-0">
+      <!-- 4x8 Grid Cells -->
+      <div id="floorGrid" class="floor-grid"></div>
+      <!-- Dynamic Territory Center Badges Layer -->
+      <div id="territoryBadgesLayer" class="absolute inset-[14px] pointer-events-none"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY 0: "THE CHAIRS" GRAND STUDIO VIDEO SPLASH (FIRST INTERFACE) -->
+    <!-- =================================================================== -->
+    <div id="introSplashOverlay" class="fixed inset-0 z-50 studio-backdrop flex flex-col items-center justify-center p-6 text-center shadow-2xl">
+      <div class="mb-4 px-5 py-1.5 rounded-full bg-blue-950/80 border border-amber-400/50 text-amber-300 text-xs md:text-sm font-extrabold tracking-[0.3em] uppercase">
+        Scientific Club Live Tournament
+      </div>
+
+      <!-- Animated Intro Video (First Interface before Grid View) -->
+      <video id="introLogoVideo" src="logo animated.mp4" autoplay muted loop playsinline
+        class="max-h-[60vh] w-auto max-w-[90vw] rounded-2xl object-contain border border-amber-400/35 bg-[#04091A]/70 shadow-[0_12px_45px_rgba(0,0,0,0.9)]"
+        onerror="this.classList.add('hidden'); document.getElementById('splashCustomLogoImg').classList.remove('hidden');">
+      </video>
+
+      <!-- Static Fallback Logo (logo.png) if video fails -->
+      <img id="splashCustomLogoImg" src="logo.png" alt="THE CHAIRS"
+        class="hidden max-h-[58vh] w-auto max-w-[88vw] object-contain drop-shadow-[0_12px_35px_rgba(0,0,0,0.9)]"
+        onerror="this.onerror = null; this.src = 'https://placehold.co/800x320/071230/FBBF24?text=THE+CHAIRS';" />
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button id="btnIntroVideoSound" onclick="playIntroVideoWithSound()"
+          class="px-5 py-3.5 rounded-full bg-[#0B1C47]/90 hover:bg-blue-900 border border-amber-400/50 text-amber-200 font-bold text-sm md:text-base tracking-wide cursor-pointer transition">
+          🔊 Play Intro With Sound
+        </button>
+        <button onclick="toggleIntroSplash(false)"
+          class="px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 font-black text-base md:text-lg tracking-wider uppercase shadow-[0_0_30px_rgba(245,158,11,0.6)] cursor-pointer transition transform hover:scale-105">
+          Enter The Arena →
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY 1: 3 - 2 - 1 ROUND COUNTDOWN                                -->
+    <!-- =================================================================== -->
+    <div id="countdownOverlay" class="hidden absolute inset-0 z-40 rounded-2xl bg-[#04091A]/92 backdrop-blur-md border-2 border-amber-400/50 flex flex-col items-center justify-center p-6">
+      <div class="text-amber-300 font-extrabold tracking-widest uppercase text-lg md:text-2xl mb-2" id="countdownMatchupText">
+        CHAIR #12 vs CHAIR #13
+      </div>
+      <div class="px-6 py-2 rounded-full bg-blue-950/90 border-2 border-amber-400/70 text-white font-extrabold text-xl md:text-3xl mb-8 shadow-[0_0_25px_rgba(245,158,11,0.3)]" id="countdownCategoryText">
+        CATEGORY: ASTROPHYSICS
+      </div>
+      <div id="countdownDigit" class="font-display font-black text-[9rem] md:text-[13rem] leading-none bg-gradient-to-b from-white via-amber-200 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_0_45px_rgba(245,158,11,0.85)]">
+        3
+      </div>
+      <div class="mt-6 text-blue-200 text-sm md:text-base uppercase tracking-widest font-semibold">
+        Get Ready!
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY 2: LIVE HEAD-TO-HEAD DUEL ARENA                             -->
+    <!-- =================================================================== -->
+    <div id="duelOverlay" class="hidden absolute inset-0 z-30 rounded-2xl bg-[#04091A]/95 backdrop-blur-md flex flex-col justify-between p-4 md:p-6 border-2 border-amber-400/50">
+      
+      <!-- Top Duel Category Header -->
+      <div class="flex items-center justify-between gap-4">
+        <div class="text-xs md:text-sm font-bold uppercase tracking-widest text-amber-400">
+          HEAD-TO-HEAD DUEL
+        </div>
+        <div class="px-6 py-1.5 rounded-full bg-gradient-to-r from-blue-950 via-[#0E296B] to-blue-950 border-2 border-amber-400/70 text-center shadow-[0_0_20px_rgba(245,158,11,0.25)]">
+          <span class="text-xs uppercase tracking-widest text-amber-300 font-bold block">Playing Category</span>
+          <span id="duelCategoryTitle" class="font-display text-xl md:text-3xl font-extrabold text-white tracking-wide">
+            ASTROPHYSICS
+          </span>
+        </div>
+        <div id="duelPausedPill" class="invisible px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          ⏸ PAUSED
+        </div>
+      </div>
+
+      <!-- Center Arena: Challenger Clock | Picture Display | Defender Clock -->
+      <div class="flex-1 my-3 grid grid-cols-12 gap-4 items-center min-h-0">
+        
+        <!-- Left Player: CHALLENGER -->
+        <div id="challengerCard" class="col-span-3 h-full max-h-[360px] rounded-2xl bg-gradient-to-b from-[#0B1E4D] to-[#060F29] border-2 border-blue-500/40 p-4 flex flex-col items-center justify-between transition-all">
+          <div class="text-center">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-widest mb-1">
+              Challenger
+            </span>
+            <div id="duelChallengerChair" class="font-display text-2xl md:text-4xl font-extrabold text-white">
+              Chair #12
+            </div>
+            <div id="duelChallengerTerritory" class="text-xs text-blue-200 font-semibold mt-0.5">
+              1 Chair
+            </div>
+          </div>
+
+          <div id="duelChallengerClock" class="font-display text-6xl md:text-8xl font-black tracking-tight text-amber-400 tabular-nums">
+            45
+          </div>
+
+          <div id="duelChallengerTurnBadge" class="w-full py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-center text-xs md:text-sm uppercase tracking-wider">
+            YOUR TURN
+          </div>
+        </div>
+
+        <!-- Center Picture Stage + Validation Word Overlay -->
+        <div class="col-span-6 h-full relative rounded-2xl bg-[#050C21] border-2 border-amber-400/60 overflow-hidden flex items-center justify-center shadow-[0_0_35px_rgba(0,0,0,0.85)]">
+          <img id="duelImage" src="" alt="Trivia Clue" class="w-full h-full object-contain p-3 transition-opacity duration-200" />
+
+          <!-- Correct / Wrong Word Reveal Overlay in Middle of Screen -->
+          <div id="duelWordFeedbackOverlay" class="hidden absolute inset-0 z-20 bg-[#04091A]/88 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+            <div id="duelFeedbackBadge" class="px-4 py-1 rounded-full text-sm font-black uppercase tracking-widest mb-3">
+              CORRECT!
+            </div>
+            <div id="duelFeedbackWord" class="feedback-banner-anim font-display text-4xl md:text-6xl font-black tracking-wide leading-tight drop-shadow-lg">
+              BLACK HOLE
+            </div>
+            <div id="duelFeedbackSubtext" class="mt-3 text-sm md:text-base font-semibold text-slate-300">
+              Switching turn...
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Player: DEFENDER -->
+        <div id="defenderCard" class="col-span-3 h-full max-h-[360px] rounded-2xl bg-gradient-to-b from-[#0B1E4D] to-[#060F29] border-2 border-blue-500/40 p-4 flex flex-col items-center justify-between transition-all">
+          <div class="text-center">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-widest mb-1">
+              Defender
+            </span>
+            <div id="duelDefenderChair" class="font-display text-2xl md:text-4xl font-extrabold text-white">
+              Chair #13
+            </div>
+            <div id="duelDefenderTerritory" class="text-xs text-blue-200 font-semibold mt-0.5">
+              1 Chair
+            </div>
+          </div>
+
+          <div id="duelDefenderClock" class="font-display text-6xl md:text-8xl font-black tracking-tight text-cyan-400 tabular-nums">
+            45
+          </div>
+
+          <div id="duelDefenderTurnBadge" class="w-full py-1.5 rounded-xl bg-slate-800 text-slate-400 font-black text-center text-xs md:text-sm uppercase tracking-wider">
+            WAITING
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Progress Bar -->
+      <div class="text-center text-xs text-amber-300/70 font-bold tracking-[0.25em] uppercase">
+        THE CHAIRS • SCIENTIFIC CLUB LIVE TOURNAMENT
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OVERLAY 3: DUEL WINNER ANNOUNCEMENT                                 -->
+    <!-- =================================================================== -->
+    <div id="winnerOverlay" class="hidden absolute inset-0 z-40 rounded-2xl bg-[#04091A]/92 backdrop-blur-md border-2 border-amber-400/60 flex flex-col items-center justify-center p-6 text-center">
+      <div class="px-5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 font-extrabold uppercase tracking-widest text-sm mb-3">
+        DUEL COMPLETE
+      </div>
+      <h2 id="winnerHeadline" class="font-display text-5xl md:text-7xl font-black bg-gradient-to-b from-white via-amber-200 to-amber-400 bg-clip-text text-transparent mb-3">
+        CHAIR #12 WINS!
+      </h2>
+      <p id="winnerSubheadline" class="text-xl md:text-2xl text-blue-200 font-bold max-w-2xl">
+        Conquers Chair #13 and expands territory!
+      </p>
+      <div class="mt-6 text-sm text-amber-300/75 uppercase tracking-widest">
+        Awaiting Controller Decision...
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM LEGEND / TERRITORY COUNTER                                     -->
+  <!-- ===================================================================== -->
+  <footer class="pt-2 flex items-center justify-between text-xs md:text-sm text-blue-200 shrink-0">
+    <div class="flex items-center gap-5">
+      <span class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-sm bg-amber-400 inline-block shadow-[0_0_8px_#FBBF24]"></span> Active Challenger
+      </span>
+      <span class="flex items-center gap-2">
+        <span class="w-3 h-3 rounded-sm border-2 border-cyan-400 inline-block shadow-[0_0_8px_#38BDF8]"></span> Valid Adjacent Targets
+      </span>
+    </div>
+    <div id="footerStats" class="font-bold text-amber-300">
+      Chairs Remaining: 32 / 32
+    </div>
+  </footer>
+
+  <!-- Pop-up Blocked Helper Modal -->
+  <div id="popupBlockedModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0A1329] border border-amber-400/50 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
+      <div class="text-3xl mb-2">⚠️</div>
+      <h3 class="text-xl font-bold text-white mb-2">Pop-up Window Blocked</h3>
+      <p class="text-sm text-slate-300 mb-5">
+        Your browser or preview frame blocked external pop-up windows. Allow pop-ups in your browser bar for dual-screen projector mode, or open the docked Controller overlay right here.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="document.getElementById('popupBlockedModal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold cursor-pointer">
+          Close
+        </button>
+        <button onclick="document.getElementById('popupBlockedModal').classList.add('hidden'); openDockedControllerFallback();" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold cursor-pointer">
+          Open Docked Controller
+        </button>
+        <button onclick="document.getElementById('popupBlockedModal').classList.add('hidden'); openControllerPopup();" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-black cursor-pointer">
+          Retry Pop-up
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Docked Controller Fallback Drawer (Used if browser/iframe blocks external pop-ups) -->
+  <div id="dockedControllerWrapper" class="hidden fixed inset-y-0 right-0 z-50 w-full max-w-2xl bg-[#040814]/98 border-l-2 border-amber-400/70 shadow-2xl flex flex-col overflow-y-auto p-4">
+    <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
+      <span class="text-xs font-black uppercase tracking-widest text-amber-400">Docked Controller Mode (Pop-up Fallback)</span>
+      <button onclick="closeDockedControllerFallback()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer">
+        ✕ Close Panel
+      </button>
+    </div>
+    <div id="dockedControllerMount"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CORE ENGINE & DUAL-WINDOW POP-UP CONTROLLER SCRIPT                    -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * CENTRALIZED GAME CONFIGURATION (Edit values here anytime!)
+     * =========================================================================
+     */
+    const GAME_CONFIG = {
+      ROWS: 4,                     // Number of rows in the lecture hall grid
+      COLS: 8,                     // Number of columns in the lecture hall grid (4x8 = 32 chairs)
+      ROUND_SECONDS: 45,           // Starting clock time in seconds for each player
+      CORRECT_PAUSE_MS: 1000,      // 1 second pause showing correct answer in center
+      WRONG_PENALTY_MS: 3000,      // 3 seconds penalty showing wrong answer in red while clock runs
+      COUNTDOWN_FROM: 3            // 3 - 2 - 1 pre-round countdown
+    };
+
+    /**
+     * =========================================================================
+     * BILINGUAL FOLDER <-> CATEGORY MAPPER (Original Arabic & Folder Names)
+     * =========================================================================
+     */
+    const CATEGORY_MAPPER = {
+      clothing_brands: { ar: 'ماركات ملابس', en: 'Clothing Brands' },
+      logos: { ar: 'الشعار (أيا كان)', en: 'Famous Logos' },
+      car_brands: { ar: 'ماركات السيارات', en: 'Car Brands' },
+      programming: { ar: 'برمجة', en: 'Programming' },
+      sensors: { ar: 'حساسات (احتمال)', en: 'Sensors' },
+      flags: { ar: 'اعلام الدول', en: 'World Flags' },
+      capitals: { ar: 'عواصم الدول', en: 'World Capitals' },
+      currencies: { ar: 'العمولات', en: 'World Currencies' },
+      animals: { ar: 'حيوانات (احتمال بالانجليزية)', en: 'Animals' },
+      vegetables: { ar: 'خضر', en: 'Vegetables' },
+      hp_chars: { ar: 'شخصيات هاري بوتر', en: 'Harry Potter Characters' },
+      world_food: { ar: 'اكلات عالمية', en: 'World Food' },
+      desserts: { ar: 'حلويات', en: 'Desserts' },
+      movies: { ar: 'افلام مشهورة', en: 'Famous Movies' },
+      cartoons: { ar: 'رسوم متحركة', en: 'Cartoons' },
+      anime: { ar: 'مسلسلات انمي', en: 'Anime Series' },
+      hist_figures: { ar: 'شخصيات تاريخية', en: 'Historical Figures' },
+      astronomy: { ar: 'الفضاء والفلك', en: 'Space & Astronomy' },
+      meas_units: { ar: 'وحدات قياس', en: 'Measurement Units' },
+      glassware: { ar: 'زجاجيات', en: 'Lab Glassware' },
+      sports: { ar: 'رياضات', en: 'Sports' },
+      celebrities: { ar: 'نجوم ومشاهير', en: 'Celebrities' },
+      inventions: { ar: 'اختراعات عالمية', en: 'World Inventions' },
+      landmarks: { ar: 'معالم سياحية', en: 'Famous Landmarks' },
+      football: { ar: 'كرة قدم', en: 'Football' },
+      perfumes: { ar: 'ماركات العطور', en: 'Perfume Brands' },
+      photo_gear: { ar: 'ادوات التصوير', en: 'Photography Gear' },
+      disney_marvel: { ar: 'شخصيات ديزني / مارفل', en: 'Disney & Marvel' },
+      tr_series: { ar: 'مسلسلات تركية', en: 'Turkish Series' },
+      instruments: { ar: 'الات موسيقية', en: 'Musical Instruments' },
+      periodic_tbl: { ar: 'الجدول الدوري', en: 'Periodic Table' },
+      acronyms: { ar: 'الاختصارات العالمية', en: 'Global Acronyms' },
+      netflix: { ar: 'مسلسلات نتفليكس', en: 'Netflix Series' },
+      fruits: { ar: 'فواكه', en: 'Fruits' },
+      cartoon_chars: { ar: 'شخصيات رسوم متحركة', en: 'Cartoon Characters' }
+    };
+
+    const ORIGINAL_TO_FOLDER_MAP = Object.entries(CATEGORY_MAPPER).reduce((acc, [folderKey, labels]) => {
+      acc[labels.ar.trim()] = folderKey;
+      acc[folderKey.toLowerCase()] = folderKey;
+      acc[labels.en.toLowerCase()] = folderKey;
+      return acc;
+    }, {});
+
+    function normalizeCategoryKey(rawFolderName) {
+      const trimmed = String(rawFolderName || '').trim();
+      const lower = trimmed.toLowerCase();
+      if (CATEGORY_MAPPER[lower]) return lower;
+      if (ORIGINAL_TO_FOLDER_MAP[trimmed]) return ORIGINAL_TO_FOLDER_MAP[trimmed];
+      if (ORIGINAL_TO_FOLDER_MAP[lower]) return ORIGINAL_TO_FOLDER_MAP[lower];
+      return lower.replace(/\s+/g, '_');
+    }
+
+    function formatFallbackLabel(rawKey) {
+      return String(rawKey || '')
+        .replace(/[_-]+/g, ' ')
+        .replace(/\b\w/g, (ch) => ch.toUpperCase())
+        .trim();
+    }
+
+    function getCategoryDisplayLabel(categoryKey, mode = gameState.displayLanguage) {
+      const canonical = normalizeCategoryKey(categoryKey);
+      const entry = CATEGORY_MAPPER[canonical];
+      if (!entry) return formatFallbackLabel(categoryKey);
+      if (mode === 'ar') return entry.ar;
+      if (mode === 'both') return `${entry.en} • ${entry.ar}`;
+      return entry.en;
+    }
+
+    function formatCategoryDisplayName(rawFolderName) {
+      return getCategoryDisplayLabel(normalizeCategoryKey(rawFolderName));
+    }
+
+    /**
+     * Royal Blue & Rich Jewel-Tone Studio Palette matching "THE CHAIRS"
+     * brand aesthetic while keeping merged territories visually distinct.
+     */
+    const TERRITORY_COLORS = [
+      'linear-gradient(135deg, #1E40AF 0%, #0A1D56 100%)',
+      'linear-gradient(135deg, #0E7490 0%, #082F49 100%)',
+      'linear-gradient(135deg, #1D4ED8 0%, #091847 100%)',
+      'linear-gradient(135deg, #B45309 0%, #451A03 100%)',
+      'linear-gradient(135deg, #6D28D9 0%, #2E1065 100%)',
+      'linear-gradient(135deg, #0369A1 0%, #082042 100%)',
+      'linear-gradient(135deg, #047857 0%, #062E22 100%)',
+      'linear-gradient(135deg, #4338CA 0%, #1E1B4B 100%)',
+      'linear-gradient(135deg, #9D174D 0%, #4C0519 100%)',
+      'linear-gradient(135deg, #1E3A8A 0%, #071236 100%)',
+      'linear-gradient(135deg, #0F766E 0%, #042F2E 100%)',
+      'linear-gradient(135deg, #A16207 0%, #422006 100%)',
+      'linear-gradient(135deg, #5B21B6 0%, #1E0A3C 100%)',
+      'linear-gradient(135deg, #0284C7 0%, #072540 100%)',
+      'linear-gradient(135deg, #15803D 0%, #052E16 100%)',
+      'linear-gradient(135deg, #3730A3 0%, #171547 100%)',
+      'linear-gradient(135deg, #2563EB 0%, #0C235E 100%)',
+      'linear-gradient(135deg, #0891B2 0%, #083344 100%)',
+      'linear-gradient(135deg, #7E22CE 0%, #3B0764 100%)',
+      'linear-gradient(135deg, #C2410C 0%, #431407 100%)',
+      'linear-gradient(135deg, #1D4ED8 0%, #0A1B4D 100%)',
+      'linear-gradient(135deg, #0D9488 0%, #063733 100%)',
+      'linear-gradient(135deg, #4F46E5 0%, #1E1B4B 100%)',
+      'linear-gradient(135deg, #BE185D 0%, #500724 100%)',
+      'linear-gradient(135deg, #0369A1 0%, #061E38 100%)',
+      'linear-gradient(135deg, #059669 0%, #063022 100%)',
+      'linear-gradient(135deg, #B45309 0%, #4A1D05 100%)',
+      'linear-gradient(135deg, #6D28D9 0%, #290E59 100%)',
+      'linear-gradient(135deg, #1E40AF 0%, #091742 100%)',
+      'linear-gradient(135deg, #0E7490 0%, #06283D 100%)',
+      'linear-gradient(135deg, #4338CA 0%, #191642 100%)',
+      'linear-gradient(135deg, #9A3412 0%, #3B1206 100%)'
+    ];
+
+    /**
+     * =========================================================================
+     * WEB AUDIO API SOUND SYNTHESIZER (No external MP3 files required!)
+     * =========================================================================
+     */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playBling() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const freqs = [1046.50, 1318.51, 1567.98];
+        freqs.forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.045);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.045);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.045 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.045 + 0.55);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.045);
+          osc.stop(now + idx * 0.045 + 0.6);
+        });
+      }
+
+      playBuzz() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        [145, 112].forEach((freq) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.linearRampToValueAtTime(freq * 0.88, now + 0.42);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.18, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.48);
+        });
+      }
+
+      playTick(isGo = false) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = isGo ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(isGo ? 880 : 520, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.25, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + (isGo ? 0.5 : 0.25));
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + (isGo ? 0.55 : 0.28));
+      }
+
+      playConquer() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.45);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.25, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      }
+
+      playVictory() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((n, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n, now + i * 0.11);
+
+          gain.gain.setValueAtTime(0.001, now + i * 0.11);
+          gain.gain.linearRampToValueAtTime(0.22, now + i * 0.11 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.11 + 0.7);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + i * 0.11);
+          osc.stop(now + i * 0.11 + 0.75);
+        });
+      }
+    }
+
+    const soundFX = new SoundEngine();
+
+    /**
+     * =========================================================================
+     * GLOBAL GAME STATE
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'the_chairs_tournament_v2';
+    const totalCells = GAME_CONFIG.ROWS * GAME_CONFIG.COLS;
+
+    const gameState = {
+      phase: 'MAP', // 'MAP' | 'COUNTDOWN' | 'DUEL' | 'POST_DUEL' | 'CHAMPION'
+      displayLanguage: 'en', // 'en' | 'ar' | 'both'
+      categoriesByKey: {}, // { "flags": [ { name: "Algeria", url: "game_assets/flags/Algeria.png" }, ... ] }
+      categoryOrder: [],   // Ordered canonical folder keys assigned to the 32 chairs
+      assetStats: {
+        source: 'default',
+        totalFolders: 0,
+        populatedFolders: 0,
+        emptyFolders: [],
+        totalImages: 0
+      },
+      cells: [],
+      activeChallengerId: null,
+      activeDefenderId: null,
+      rouletteHighlightId: null,
+      recentlyConqueredCells: new Set(),
+
+      duel: {
+        categoryKey: '',
+        categoryName: '',
+        deck: [],
+        deckIndex: 0,
+        activeTurn: 'CHALLENGER',
+        challengerTime: GAME_CONFIG.ROUND_SECONDS,
+        defenderTime: GAME_CONFIG.ROUND_SECONDS,
+        isPaused: false,
+        isFeedbackLock: false,
+        feedbackType: null,
+        lastTickTimestamp: null,
+        lastLowTimeBeepSec: null,
+        undoSnapshot: null
+      },
+
+      lastWinnerId: null,
+      lastLoserId: null,
+      winnerMustContinue: false
+    };
+
+    let controllerWindow = null;
+    let dockedControllerActive = false;
+    let duelTimerInterval = null;
+    let countdownInterval = null;
+    let feedbackTimeout = null;
+    let postDuelTimeout = null;
+    let conquerAnimTimeout = null;
+    let activeObjectUrls = [];
+
+    function shuffleArray(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function revokeActiveObjectUrls() {
+      activeObjectUrls.forEach((url) => {
+        try {
+          URL.revokeObjectURL(url);
+        } catch (_) {}
+      });
+      activeObjectUrls = [];
+    }
+
+    function saveTournamentState() {
+      try {
+        const snapshot = {
+          displayLanguage: gameState.displayLanguage,
+          categoryOrder: gameState.categoryOrder,
+          activeChallengerId: gameState.activeChallengerId,
+          activeDefenderId: gameState.activeDefenderId,
+          lastWinnerId: gameState.lastWinnerId,
+          lastLoserId: gameState.lastLoserId,
+          phase: gameState.phase === 'CHAMPION' ? 'CHAMPION' : 'MAP',
+          cells: gameState.cells.map((c) => ({
+            ownerId: c.ownerId,
+            categoryKey: c.categoryKey,
+            color: c.color
+          }))
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+      } catch (_) {}
+    }
+
+    function restoreTournamentState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const saved = JSON.parse(raw);
+        if (!saved || !Array.isArray(saved.cells) || saved.cells.length !== totalCells) return false;
+
+        if (saved.displayLanguage && ['en', 'ar', 'both'].includes(saved.displayLanguage)) {
+          gameState.displayLanguage = saved.displayLanguage;
+        }
+        if (Array.isArray(saved.categoryOrder) && saved.categoryOrder.length > 0) {
+          gameState.categoryOrder = saved.categoryOrder;
+        }
+
+        initGrid(false);
+        saved.cells.forEach((sc, idx) => {
+          if (!gameState.cells[idx]) return;
+          gameState.cells[idx].ownerId = sc.ownerId;
+          gameState.cells[idx].categoryKey = normalizeCategoryKey(sc.categoryKey);
+          gameState.cells[idx].color = sc.color || gameState.cells[idx].color;
+        });
+
+        gameState.activeChallengerId = saved.activeChallengerId || null;
+        gameState.activeDefenderId = saved.activeDefenderId || null;
+        gameState.lastWinnerId = saved.lastWinnerId || null;
+        gameState.lastLoserId = saved.lastLoserId || null;
+        gameState.phase = saved.phase === 'CHAMPION' ? 'CHAMPION' : 'MAP';
+        renderProjectorGrid();
+        syncControllerUI();
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function resetTournamentState() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+      if (postDuelTimeout) clearTimeout(postDuelTimeout);
+      if (conquerAnimTimeout) clearTimeout(conquerAnimTimeout);
+      if (duelTimerInterval) clearInterval(duelTimerInterval);
+      if (countdownInterval) clearInterval(countdownInterval);
+      if (feedbackTimeout) clearTimeout(feedbackTimeout);
+
+      document.getElementById('countdownOverlay').classList.add('hidden');
+      document.getElementById('duelOverlay').classList.add('hidden');
+      document.getElementById('winnerOverlay').classList.add('hidden');
+
+      gameState.phase = 'MAP';
+      gameState.activeChallengerId = null;
+      gameState.activeDefenderId = null;
+      gameState.lastWinnerId = null;
+      gameState.lastLoserId = null;
+      gameState.recentlyConqueredCells.clear();
+
+      initGrid(true);
+      document.getElementById('stagePromptPill').textContent = 'Tournament Reset! Select a Chair or Run Randomizer';
+      syncControllerUI();
+    }
+
+    /**
+     * =========================================================================
+     * INITIALIZATION & DEFAULT 32 CATEGORIES
+     * =========================================================================
+     */
+    const DEFAULT_CATEGORY_KEYS = [
+      'clothing_brands', 'logos', 'car_brands', 'programming',
+      'sensors', 'flags', 'capitals', 'currencies',
+      'animals', 'vegetables', 'hp_chars', 'world_food',
+      'desserts', 'movies', 'cartoons', 'anime',
+      'hist_figures', 'astronomy', 'meas_units', 'glassware',
+      'sports', 'celebrities', 'inventions', 'landmarks',
+      'football', 'perfumes', 'photo_gear', 'disney_marvel',
+      'tr_series', 'instruments', 'periodic_tbl', 'acronyms'
+    ];
+
+    function initGrid(shouldSave = true) {
+      gameState.cells = [];
+      for (let r = 0; r < GAME_CONFIG.ROWS; r++) {
+        for (let c = 0; c < GAME_CONFIG.COLS; c++) {
+          const idx = r * GAME_CONFIG.COLS + c;
+          const chairNum = idx + 1;
+          const catKey = normalizeCategoryKey(
+            gameState.categoryOrder[idx] || DEFAULT_CATEGORY_KEYS[idx % DEFAULT_CATEGORY_KEYS.length]
+          );
+
+          gameState.cells.push({
+            index: idx,
+            row: r,
+            col: c,
+            chairNumber: chairNum,
+            ownerId: chairNum,
+            categoryKey: catKey,
+            color: TERRITORY_COLORS[idx % TERRITORY_COLORS.length]
+          });
+        }
+      }
+
+      const gridEl = document.getElementById('floorGrid');
+      gridEl.style.gridTemplateRows = `repeat(${GAME_CONFIG.ROWS}, minmax(0, 1fr))`;
+      gridEl.style.gridTemplateColumns = `repeat(${GAME_CONFIG.COLS}, minmax(0, 1fr))`;
+
+      renderProjectorGrid();
+      updateHeaderAndFooterStats();
+      if (shouldSave) saveTournamentState();
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setDisplayLanguage(lang) {
+      if (!['en', 'ar', 'both'].includes(lang)) return;
+      gameState.displayLanguage = lang;
+      if (gameState.phase === 'DUEL' && gameState.duel.categoryKey) {
+        gameState.duel.categoryName = getCategoryDisplayLabel(gameState.duel.categoryKey);
+        document.getElementById('duelCategoryTitle').textContent = gameState.duel.categoryName;
+      }
+      renderProjectorGrid();
+      saveTournamentState();
+      syncControllerUI();
+    }
+
+    function toggleIntroSplash(show) {
+      const splash = document.getElementById('introSplashOverlay');
+      const video = document.getElementById('introLogoVideo');
+      if (show) {
+        splash.classList.remove('hidden');
+        if (video && !video.classList.contains('hidden')) {
+          video.currentTime = 0;
+          video.play().catch(() => {});
+        }
+      } else {
+        splash.classList.add('hidden');
+        if (video) video.pause();
+      }
+      syncControllerUI();
+    }
+
+    function playIntroVideoWithSound() {
+      const video = document.getElementById('introLogoVideo');
+      const btn = document.getElementById('btnIntroVideoSound');
+      if (!video) return;
+      video.muted = false;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+      if (btn) btn.textContent = '↺ Replay Intro Video';
+    }
+
+    function toggleAudioMute() {
+      soundFX.muted = !soundFX.muted;
+      document.getElementById('btnToggleMute').textContent = soundFX.muted ? '🔇 Muted' : '🔊 Sound ON';
+      syncControllerUI();
+    }
+
+    function handleCustomLogoUpload(file) {
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      activeObjectUrls.push(url);
+      const headerImg = document.getElementById('headerCustomLogoImg');
+      const splashImg = document.getElementById('splashCustomLogoImg');
+      if (headerImg) headerImg.src = url;
+      if (splashImg) splashImg.src = url;
+    }
+
+    /**
+     * =========================================================================
+     * AUTOMATIC game_assets/ LOADER, FALLBACK FOLDER UPLOAD & DEMO DATA
+     * =========================================================================
+     */
+    function applyAssetsPayload(payload, sourceLabel, preserveExistingBoard = false) {
+      if (!payload || !payload.folders) return false;
+      revokeActiveObjectUrls();
+
+      const categoriesByKey = {};
+      const populatedKeys = [];
+      const emptyKeys = [];
+      let totalImages = 0;
+
+      Object.entries(payload.folders).forEach(([rawFolder, rawItems]) => {
+        const key = normalizeCategoryKey(rawFolder);
+        const items = Array.isArray(rawItems) ? rawItems : [];
+        categoriesByKey[key] = items;
+        if (items.length > 0) {
+          populatedKeys.push(key);
+          totalImages += items.length;
+        } else {
+          emptyKeys.push(key);
+        }
+      });
+
+      const allFoundKeys = [...populatedKeys, ...emptyKeys];
+      const extraDefaults = DEFAULT_CATEGORY_KEYS.filter((k) => !allFoundKeys.includes(k));
+      const orderedPool = [...allFoundKeys, ...extraDefaults].slice(0, totalCells);
+
+      gameState.categoriesByKey = categoriesByKey;
+      gameState.assetStats = {
+        source: sourceLabel,
+        totalFolders: Object.keys(payload.folders).length,
+        populatedFolders: populatedKeys.length,
+        emptyFolders: emptyKeys,
+        totalImages
+      };
+
+      if (!preserveExistingBoard) {
+        gameState.categoryOrder = orderedPool;
+        gameState.activeChallengerId = null;
+        gameState.activeDefenderId = null;
+        gameState.phase = 'MAP';
+        initGrid(true);
+      } else {
+        renderProjectorGrid();
+      }
+
+      document.getElementById('headerStatusSubtitle').textContent =
+        `${totalCells} Chairs • ${populatedKeys.length}/${Object.keys(payload.folders).length} Folders Ready (${totalImages} Images)`;
+      document.getElementById('stagePromptPill').textContent =
+        populatedKeys.length > 0
+          ? `game_assets Loaded (${populatedKeys.length} Active Categories)! Select a Chair or Run Randomizer`
+          : 'game_assets Scanned (0 Images Found) — Add Images or Use Demo Mode';
+      syncControllerUI();
+      return true;
+    }
+
+    async function loadGameAssetsAuto(forceFreshBoard = false) {
+      // 1. Live scan via local Python server (/api/assets)
+      if (window.location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch('/api/assets', { cache: 'no-store' });
+          if (res.ok) {
+            const payload = await res.json();
+            const restored = !forceFreshBoard && restoreTournamentState();
+            applyAssetsPayload(payload, 'game_assets (live server)', restored);
+            return true;
+          }
+        } catch (err) {
+          console.warn('Live /api/assets scan unavailable, trying manifest fallback:', err);
+        }
+      }
+
+      // 2. Static manifest fallback (assets_manifest.js for file:// mode)
+      if (window.PRELOADED_GAME_ASSETS) {
+        const restored = !forceFreshBoard && restoreTournamentState();
+        applyAssetsPayload(window.PRELOADED_GAME_ASSETS, 'game_assets (manifest)', restored);
+        return true;
+      }
+
+      // 3. Default empty grid fallback
+      if (!restoreTournamentState()) {
+        initGrid(false);
+      }
+      syncControllerUI();
+      return false;
+    }
+
+    function shuffleChairCategories() {
+      if (gameState.phase !== 'MAP') return;
+      const populated = Object.keys(gameState.categoriesByKey).filter(
+        (k) => (gameState.categoriesByKey[k] || []).length > 0
+      );
+      const empty = Object.keys(gameState.categoriesByKey).filter(
+        (k) => (gameState.categoriesByKey[k] || []).length === 0
+      );
+      const fallback = DEFAULT_CATEGORY_KEYS.filter(
+        (k) => !populated.includes(k) && !empty.includes(k)
+      );
+
+      // Keep populated categories guaranteed on the board, shuffled among themselves or all 32
+      let selected;
+      if (populated.length >= totalCells) {
+        selected = shuffleArray(populated).slice(0, totalCells);
+      } else {
+        selected = shuffleArray([...populated, ...empty, ...fallback].slice(0, totalCells));
+      }
+
+      gameState.categoryOrder = selected;
+      gameState.activeChallengerId = null;
+      gameState.activeDefenderId = null;
+      initGrid(true);
+      document.getElementById('stagePromptPill').textContent = 'Categories Shuffled Across 32 Chairs!';
+      syncControllerUI();
+    }
+
+    function handleFolderUpload(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const validExt = /\.(jpg|jpeg|png|webp|gif|bmp|svg|avif)$/i;
+      const grouped = {};
+      revokeActiveObjectUrls();
+
+      Array.from(fileList).forEach((file) => {
+        if (!validExt.test(file.name)) return;
+        const relPath = file.webkitRelativePath || file.name;
+        const parts = relPath.split('/').filter(Boolean);
+        const rawFolder = parts.length >= 2 ? parts[parts.length - 2] : 'General';
+        const key = normalizeCategoryKey(rawFolder);
+        const answerName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim();
+        const url = URL.createObjectURL(file);
+        activeObjectUrls.push(url);
+
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push({ name: answerName, file: file.name, url });
+      });
+
+      const catKeys = Object.keys(grouped).filter((k) => grouped[k].length > 0);
+      if (catKeys.length === 0) return;
+
+      applyAssetsPayload(
+        {
+          folders: grouped
+        },
+        'manual folder upload',
+        false
+      );
+    }
+
+    function createDemoCardDataURL(title, subtitle, accentHex = '#FBBF24') {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0B2569"/>
+            <stop offset="100%" stop-color="#040B1F"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="520" rx="28" fill="url(#bg)" stroke="${accentHex}" stroke-width="6"/>
+        <circle cx="400" cy="210" r="95" fill="rgba(255,255,255,0.06)" stroke="${accentHex}" stroke-width="3"/>
+        <text x="400" y="225" font-family="Arial, sans-serif" font-size="54" font-weight="900" fill="${accentHex}" text-anchor="middle">?</text>
+        <text x="400" y="365" font-family="Arial, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" text-anchor="middle">${escapeHTML(title)}</text>
+        <text x="400" y="415" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#93C5FD" text-anchor="middle">${escapeHTML(subtitle)}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function loadDemoDataset() {
+      const sampleItemsByKey = {
+        clothing_brands: ['Nike', 'Adidas', 'Zara', 'Gucci', 'Puma', 'Louis Vuitton', 'Levi’s', 'Under Armour'],
+        logos: ['Apple', 'McDonald’s', 'NASA', 'Starbucks', 'Shell', 'Mastercard', 'Pepsi', 'PlayStation'],
+        car_brands: ['Ferrari', 'Toyota', 'Mercedes-Benz', 'BMW', 'Porsche', 'Audi', 'Lamborghini', 'Tesla'],
+        programming: ['Python', 'JavaScript', 'C++', 'Rust', 'Docker', 'Git', 'Linux', 'React'],
+        sensors: ['Ultrasonic Sensor', 'Thermocouple', 'LiDAR', 'Gyroscope', 'Photodiode', 'Barometer', 'Hall Effect Sensor', 'Load Cell'],
+        flags: ['Algeria', 'Japan', 'Brazil', 'Switzerland', 'Canada', 'South Korea', 'Germany', 'Argentina'],
+        capitals: ['Algiers', 'Tokyo', 'Ottawa', 'Canberra', 'Brasília', 'Cairo', 'Madrid', 'Seoul'],
+        currencies: ['Algerian Dinar', 'Japanese Yen', 'Swiss Franc', 'British Pound', 'Euro', 'US Dollar', 'Korean Won', 'Dirham'],
+        animals: ['Snow Leopard', 'Peregrine Falcon', 'Axolotl', 'Fennec Fox', 'Komodo Dragon', 'Narwhal', 'Cheetah', 'Octopus'],
+        vegetables: ['Artichoke', 'Broccoli', 'Eggplant', 'Asparagus', 'Zucchini', 'Cauliflower', 'Beetroot', 'Fennel'],
+        hp_chars: ['Harry Potter', 'Hermione Granger', 'Albus Dumbledore', 'Severus Snape', 'Sirius Black', 'Draco Malfoy', 'Rubeus Hagrid', 'Bellatrix Lestrange'],
+        world_food: ['Couscous', 'Sushi', 'Paella', 'Tacos', 'Ramen', 'Baklava', 'Croissant', 'Shawarma'],
+        desserts: ['Tiramisu', 'Macaron', 'Crème Brûlée', 'Cheesecake', 'Churros', 'Kunafa', 'Panna Cotta', 'Éclair'],
+        movies: ['Inception', 'Interstellar', 'The Godfather', 'The Matrix', 'Gladiator', 'Parasite', 'Oppenheimer', 'Dune'],
+        cartoons: ['Tom & Jerry', 'SpongeBob', 'Scooby-Doo', 'Avatar: The Last Airbender', 'Ben 10', 'Gravity Falls', 'Adventure Time', 'Looney Tunes'],
+        anime: ['Attack on Titan', 'Naruto', 'One Piece', 'Death Note', 'Fullmetal Alchemist', 'Demon Slayer', 'Dragon Ball Z', 'Jujutsu Kaisen'],
+        hist_figures: ['Ibn Khaldun', 'Albert Einstein', 'Marie Curie', 'Nikola Tesla', 'Leonardo da Vinci', 'Ada Lovelace', 'Isaac Newton', 'Ibn Sina'],
+        astronomy: ['Saturn', 'Andromeda Galaxy', 'Orion Nebula', 'Black Hole', 'International Space Station', 'Supernova', 'James Webb Telescope', 'Halley’s Comet'],
+        meas_units: ['Newton', 'Pascal', 'Kelvin', 'Ampere', 'Joule', 'Hertz', 'Ohm', 'Candela'],
+        glassware: ['Erlenmeyer Flask', 'Beaker', 'Burette', 'Graduated Cylinder', 'Petri Dish', 'Volumetric Flask', 'Test Tube', 'Condenser'],
+        sports: ['Fencing', 'Archery', 'Water Polo', 'Badminton', 'Rowing', 'Gymnastics', 'Judo', 'Table Tennis'],
+        celebrities: ['Cristiano Ronaldo', 'Zinedine Zidane', 'Morgan Freeman', 'Keanu Reeves', 'Rihanna', 'Will Smith', 'Jackie Chan', 'Novak Djokovic'],
+        inventions: ['Printing Press', 'Compass', 'Microscope', 'Telephone', 'Steam Engine', 'Transistor', 'X-Ray', 'Telescope'],
+        landmarks: ['Eiffel Tower', 'Colosseum', 'Taj Mahal', 'Great Wall of China', 'Machu Picchu', 'Petra', 'Pyramids of Giza', 'Burj Khalifa'],
+        football: ['Real Madrid', 'FC Barcelona', 'AC Milan', 'Liverpool FC', 'Bayern Munich', 'Manchester City', 'Juventus', 'Arsenal'],
+        perfumes: ['Dior Sauvage', 'Chanel No. 5', 'Bleu de Chanel', 'Creed Aventus', 'Acqua di Giò', 'Black Opium', 'La Vie Est Belle', 'YSL Libre'],
+        photo_gear: ['DSLR Camera', '50mm Prime Lens', 'Tripod', 'Softbox', 'Gimbal Stabilizer', 'ND Filter', 'Speedlight Flash', 'Telephoto Lens'],
+        disney_marvel: ['Iron Man', 'Spider-Man', 'Simba', 'Elsa', 'Thor', 'Captain America', 'Woody', 'Black Panther'],
+        tr_series: ['Diriliş: Ertuğrul', 'Kara Sevda', 'Çukur', 'Muhteşem Yüzyıl', 'Kurtlar Vadisi', 'Ezel', 'Yargı', 'Kuruluş: Osman'],
+        instruments: ['Oud', 'Violin', 'Grand Piano', 'Saxophone', 'Cello', 'Darbuka', 'Electric Guitar', 'Harp'],
+        periodic_tbl: ['Gold (Au)', 'Tungsten (W)', 'Mercury (Hg)', 'Uranium (U)', 'Helium (He)', 'Titanium (Ti)', 'Xenon (Xe)', 'Carbon (C)'],
+        acronyms: ['NASA', 'UNESCO', 'CERN', 'LASER', 'RADAR', 'UNICEF', 'OPEC', 'WIFI']
+      };
+
+      const folders = {};
+      DEFAULT_CATEGORY_KEYS.forEach((key) => {
+        const displayName = getCategoryDisplayLabel(key);
+        const items = sampleItemsByKey[key] || ['Sample Clue 1', 'Sample Clue 2', 'Sample Clue 3'];
+        folders[key] = items.map((item) => ({
+          name: item,
+          url: createDemoCardDataURL(item, `Category: ${displayName}`)
+        }));
+      });
+
+      applyAssetsPayload({ folders }, 'demo mode (32 categories)', false);
+    }
+
+    /**
+     * =========================================================================
+     * TERRITORY GEOMETRY, ADJACENCY & SMOOTH MERGING RENDERER
+     * =========================================================================
+     */
+    function getTerritoryStats(ownerId) {
+      const ownedCells = gameState.cells.filter((c) => c.ownerId === ownerId);
+      if (ownedCells.length === 0) return null;
+      const categoryKey = ownedCells[0].categoryKey;
+      return {
+        ownerId,
+        count: ownedCells.length,
+        categoryKey,
+        category: getCategoryDisplayLabel(categoryKey),
+        color: ownedCells[0].color,
+        cells: ownedCells
+      };
+    }
+
+    function getActiveOwnerIds() {
+      const set = new Set();
+      gameState.cells.forEach((c) => set.add(c.ownerId));
+      return Array.from(set);
+    }
+
+    function getAdjacentOwnerIds(ownerId) {
+      const neighbors = new Set();
+      if (!ownerId) return neighbors;
+
+      const ownedCells = gameState.cells.filter((c) => c.ownerId === ownerId);
+      const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+
+      ownedCells.forEach((cell) => {
+        dirs.forEach(([dr, dc]) => {
+          const nr = cell.row + dr;
+          const nc = cell.col + dc;
+          if (nr >= 0 && nr < GAME_CONFIG.ROWS && nc >= 0 && nc < GAME_CONFIG.COLS) {
+            const neighborCell = gameState.cells[nr * GAME_CONFIG.COLS + nc];
+            if (neighborCell && neighborCell.ownerId !== ownerId) {
+              neighbors.add(neighborCell.ownerId);
+            }
+          }
+        });
+      });
+      return neighbors;
+    }
+
+    function renderProjectorGrid() {
+      const gridEl = document.getElementById('floorGrid');
+      const badgesLayer = document.getElementById('territoryBadgesLayer');
+      if (!gridEl || !badgesLayer) return;
+
+      gridEl.innerHTML = '';
+      badgesLayer.innerHTML = '';
+
+      const adjacentTargets = getAdjacentOwnerIds(gameState.activeChallengerId);
+
+      // Identify top-leftmost anchor cell per territory so corner tab appears only once
+      const territoryAnchorIndex = new Map();
+      gameState.cells.forEach((c) => {
+        if (!territoryAnchorIndex.has(c.ownerId)) {
+          territoryAnchorIndex.set(c.ownerId, c.index);
+        }
+      });
+
+      // Render 32 cells with seamless border merging for contiguous territories
+      gameState.cells.forEach((cell) => {
+        const div = document.createElement('div');
+        div.className = 'floor-cell cursor-pointer';
+        div.style.background = cell.color;
+
+        const topSame = cell.row > 0 && gameState.cells[(cell.row - 1) * GAME_CONFIG.COLS + cell.col].ownerId === cell.ownerId;
+        const bottomSame = cell.row < GAME_CONFIG.ROWS - 1 && gameState.cells[(cell.row + 1) * GAME_CONFIG.COLS + cell.col].ownerId === cell.ownerId;
+        const leftSame = cell.col > 0 && gameState.cells[cell.row * GAME_CONFIG.COLS + (cell.col - 1)].ownerId === cell.ownerId;
+        const rightSame = cell.col < GAME_CONFIG.COLS - 1 && gameState.cells[cell.row * GAME_CONFIG.COLS + (cell.col + 1)].ownerId === cell.ownerId;
+
+        // Dissolve inner borders & bridge the 8px grid gap smoothly when merged
+        div.style.borderTop = topSame ? 'none' : '2px solid rgba(251, 191, 36, 0.72)';
+        div.style.borderBottom = bottomSame ? 'none' : '2px solid rgba(251, 191, 36, 0.72)';
+        div.style.borderLeft = leftSame ? 'none' : '2px solid rgba(251, 191, 36, 0.72)';
+        div.style.borderRight = rightSame ? 'none' : '2px solid rgba(251, 191, 36, 0.72)';
+
+        div.style.borderTopLeftRadius = (topSame || leftSame) ? '0px' : '12px';
+        div.style.borderTopRightRadius = (topSame || rightSame) ? '0px' : '12px';
+        div.style.borderBottomLeftRadius = (bottomSame || leftSame) ? '0px' : '12px';
+        div.style.borderBottomRightRadius = (bottomSame || rightSame) ? '0px' : '12px';
+
+        if (topSame) div.style.marginTop = '-8px';
+        if (leftSame) div.style.marginLeft = '-8px';
+
+        if (cell.ownerId === gameState.activeChallengerId) {
+          div.classList.add('state-challenger');
+        } else if (adjacentTargets.has(cell.ownerId)) {
+          div.classList.add('state-adjacent');
+        }
+
+        if (cell.ownerId === gameState.rouletteHighlightId) {
+          div.classList.add('state-roulette');
+        }
+
+        if (gameState.recentlyConqueredCells.has(cell.index)) {
+          div.classList.add('cell-conquered-anim');
+        }
+
+        // Show chair number tab only on the top-left anchor cell of each territory
+        if (territoryAnchorIndex.get(cell.ownerId) === cell.index) {
+          const tab = document.createElement('div');
+          tab.className = 'chair-corner-tab';
+          tab.textContent = cell.ownerId;
+          div.appendChild(tab);
+        }
+
+        div.onclick = () => {
+          if (gameState.phase !== 'MAP') return;
+          if (!gameState.activeChallengerId) {
+            selectChallenger(cell.ownerId);
+          } else if (cell.ownerId === gameState.activeChallengerId) {
+            gameState.activeChallengerId = null;
+            gameState.activeDefenderId = null;
+            renderProjectorGrid();
+            syncControllerUI();
+          } else if (adjacentTargets.has(cell.ownerId)) {
+            selectDefender(cell.ownerId);
+          } else {
+            selectChallenger(cell.ownerId);
+          }
+        };
+
+        gridEl.appendChild(div);
+      });
+
+      // Render one centered, bounded territory badge per active owner
+      const activeOwners = getActiveOwnerIds();
+      activeOwners.forEach((ownerId) => {
+        const stats = getTerritoryStats(ownerId);
+        if (!stats) return;
+
+        let minR = GAME_CONFIG.ROWS, maxR = 0, minC = GAME_CONFIG.COLS, maxC = 0;
+        let sumR = 0, sumC = 0;
+
+        stats.cells.forEach((c) => {
+          if (c.row < minR) minR = c.row;
+          if (c.row > maxR) maxR = c.row;
+          if (c.col < minC) minC = c.col;
+          if (c.col > maxC) maxC = c.col;
+          sumR += c.row + 0.5;
+          sumC += c.col + 0.5;
+        });
+
+        const avgR = sumR / stats.count;
+        const avgC = sumC / stats.count;
+
+        // If centroid falls outside an L/U-shaped territory, snap to the nearest owned cell
+        const isPointInTerritory = stats.cells.some(
+          (c) => Math.floor(avgR) === c.row && Math.floor(avgC) === c.col
+        );
+        let anchorR = avgR;
+        let anchorC = avgC;
+        if (!isPointInTerritory) {
+          let bestDist = Infinity;
+          stats.cells.forEach((c) => {
+            const cr = c.row + 0.5;
+            const cc = c.col + 0.5;
+            const dist = (cr - avgR) ** 2 + (cc - avgC) ** 2;
+            if (dist < bestDist) {
+              bestDist = dist;
+              anchorR = cr;
+              anchorC = cc;
+            }
+          });
+        }
+
+        const spanCols = (maxC - minC) + 1;
+        const spanRows = (maxR - minR) + 1;
+
+        const badge = document.createElement('div');
+        badge.className = 'territory-center-badge';
+        badge.style.left = `${(anchorC / GAME_CONFIG.COLS) * 100}%`;
+        badge.style.top = `${(anchorR / GAME_CONFIG.ROWS) * 100}%`;
+        badge.style.width = isPointInTerritory
+          ? `${(spanCols / GAME_CONFIG.COLS) * 94}%`
+          : `${(1 / GAME_CONFIG.COLS) * 94}%`;
+        badge.style.maxHeight = isPointInTerritory
+          ? `${(spanRows / GAME_CONFIG.ROWS) * 86}%`
+          : `${(1 / GAME_CONFIG.ROWS) * 86}%`;
+
+        const isMulti = stats.count > 1;
+        const titleSize = isMulti
+          ? 'clamp(0.85rem, 1.5vw, 1.45rem)'
+          : 'clamp(0.62rem, 0.95vw, 0.92rem)';
+
+        badge.innerHTML = `
+          ${isMulti ? `<div class="px-2 py-0.5 mb-1 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] md:text-xs tracking-wider uppercase shadow">CHAIR #${ownerId} • ${stats.count} SEATS</div>` : ''}
+          <div style="font-size:${titleSize}; line-height:1.15;" class="font-display font-extrabold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] line-clamp-2 px-1" dir="auto">
+            ${escapeHTML(stats.category)}
+          </div>
+        `;
+
+        badgesLayer.appendChild(badge);
+      });
+
+      updateHeaderAndFooterStats();
+    }
+
+    function updateHeaderAndFooterStats() {
+      const remaining = getActiveOwnerIds().length;
+      const footerEl = document.getElementById('footerStats');
+      if (footerEl) {
+        footerEl.textContent = `Chairs Remaining: ${remaining} / ${totalCells}`;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * MATCHMAKING & RANDOMIZER
+     * =========================================================================
+     */
+    function selectChallenger(ownerId) {
+      gameState.activeChallengerId = ownerId;
+      gameState.activeDefenderId = null;
+      const stats = getTerritoryStats(ownerId);
+      document.getElementById('stagePromptPill').textContent =
+        `Chair #${ownerId} (${stats ? stats.category : ''}) — Pick an Adjacent Chair to Challenge!`;
+      renderProjectorGrid();
+      syncControllerUI();
+    }
+
+    function selectDefender(ownerId) {
+      gameState.activeDefenderId = ownerId;
+      const cStats = getTerritoryStats(gameState.activeChallengerId);
+      const dStats = getTerritoryStats(ownerId);
+      document.getElementById('stagePromptPill').textContent =
+        `MATCHUP LOCKED: Chair #${cStats.ownerId} vs Chair #${dStats.ownerId} (${dStats.category})`;
+      renderProjectorGrid();
+      syncControllerUI();
+    }
+
+    function runRandomizer() {
+      if (gameState.phase !== 'MAP') return;
+      const owners = getActiveOwnerIds();
+      if (owners.length < 2) return;
+
+      soundFX.init();
+      let steps = 0;
+      const maxSteps = 18;
+      const interval = setInterval(() => {
+        const pick = owners[Math.floor(Math.random() * owners.length)];
+        gameState.rouletteHighlightId = pick;
+        soundFX.playTick(false);
+        renderProjectorGrid();
+        steps++;
+
+        if (steps >= maxSteps) {
+          clearInterval(interval);
+          gameState.rouletteHighlightId = null;
+          soundFX.playTick(true);
+          selectChallenger(pick);
+        }
+      }, 85);
+    }
+
+    /**
+     * =========================================================================
+     * 3 - 2 - 1 COUNTDOWN & HEAD-TO-HEAD DUEL ENGINE
+     * =========================================================================
+     */
+    function startCountdownAndDuel() {
+      if (gameState.phase !== 'MAP') return;
+      if (!gameState.activeChallengerId || !gameState.activeDefenderId) return;
+
+      if (postDuelTimeout) {
+        clearTimeout(postDuelTimeout);
+        postDuelTimeout = null;
+      }
+      if (conquerAnimTimeout) {
+        clearTimeout(conquerAnimTimeout);
+        conquerAnimTimeout = null;
+      }
+      document.getElementById('winnerOverlay').classList.add('hidden');
+
+      soundFX.init();
+      toggleIntroSplash(false);
+
+      const defenderStats = getTerritoryStats(gameState.activeDefenderId);
+      const categoryKey = defenderStats.categoryKey;
+      const categoryName = defenderStats.category;
+
+      let pool = gameState.categoriesByKey[categoryKey];
+      if (!pool || pool.length === 0) {
+        pool = [
+          { name: `${categoryName} Clue 1`, url: createDemoCardDataURL(`${categoryName} #1`, `Add images into game_assets/${categoryKey}`) },
+          { name: `${categoryName} Clue 2`, url: createDemoCardDataURL(`${categoryName} #2`, `Add images into game_assets/${categoryKey}`) },
+          { name: `${categoryName} Clue 3`, url: createDemoCardDataURL(`${categoryName} #3`, `Add images into game_assets/${categoryKey}`) }
+        ];
+      }
+
+      // Unbiased Fisher-Yates shuffle for this duel
+      const shuffled = shuffleArray(pool);
+
+      gameState.phase = 'COUNTDOWN';
+      gameState.duel = {
+        categoryKey,
+        categoryName,
+        deck: shuffled,
+        deckIndex: 0,
+        activeTurn: 'CHALLENGER',
+        challengerTime: GAME_CONFIG.ROUND_SECONDS,
+        defenderTime: GAME_CONFIG.ROUND_SECONDS,
+        isPaused: false,
+        isFeedbackLock: false,
+        feedbackType: null,
+        lastTickTimestamp: null,
+        lastLowTimeBeepSec: null,
+        undoSnapshot: null
+      };
+
+      const overlay = document.getElementById('countdownOverlay');
+      const digitEl = document.getElementById('countdownDigit');
+      document.getElementById('countdownMatchupText').textContent =
+        `CHAIR #${gameState.activeChallengerId} vs CHAIR #${gameState.activeDefenderId}`;
+      document.getElementById('countdownCategoryText').textContent =
+        `CATEGORY: ${categoryName.toUpperCase()}`;
+
+      overlay.classList.remove('hidden');
+      syncControllerUI();
+
+      let count = GAME_CONFIG.COUNTDOWN_FROM;
+      const showDigit = (val) => {
+        digitEl.classList.remove('countdown-digit');
+        void digitEl.offsetWidth;
+        digitEl.textContent = val;
+        digitEl.classList.add('countdown-digit');
+        soundFX.playTick(val === 'GO!');
+      };
+
+      showDigit(count);
+
+      if (countdownInterval) clearInterval(countdownInterval);
+      countdownInterval = setInterval(() => {
+        count--;
+        if (count > 0) {
+          showDigit(count);
+        } else if (count === 0) {
+          showDigit('GO!');
+        } else {
+          clearInterval(countdownInterval);
+          overlay.classList.add('hidden');
+          beginLiveDuel();
+        }
+      }, 950);
+    }
+
+    function beginLiveDuel() {
+      gameState.phase = 'DUEL';
+      const duel = gameState.duel;
+      duel.lastTickTimestamp = performance.now();
+
+      const cStats = getTerritoryStats(gameState.activeChallengerId);
+      const dStats = getTerritoryStats(gameState.activeDefenderId);
+
+      document.getElementById('duelCategoryTitle').textContent = duel.categoryName.toUpperCase();
+      document.getElementById('duelChallengerChair').textContent = `Chair #${cStats.ownerId}`;
+      document.getElementById('duelChallengerTerritory').textContent = `${cStats.count} ${cStats.count === 1 ? 'Chair' : 'Chairs'}`;
+      document.getElementById('duelDefenderChair').textContent = `Chair #${dStats.ownerId}`;
+      document.getElementById('duelDefenderTerritory').textContent = `${dStats.count} ${dStats.count === 1 ? 'Chair' : 'Chairs'}`;
+
+      document.getElementById('duelWordFeedbackOverlay').classList.add('hidden');
+      document.getElementById('duelOverlay').classList.remove('hidden');
+
+      loadCurrentDuelClue();
+      updateDuelTurnHighlight();
+      syncControllerUI();
+
+      if (duelTimerInterval) clearInterval(duelTimerInterval);
+      duelTimerInterval = setInterval(tickDuelClock, 50);
+    }
+
+    function preloadUpcomingClues(startIndex, count = 3) {
+      const duel = gameState.duel;
+      if (!duel.deck.length) return;
+      for (let offset = 1; offset <= count; offset++) {
+        const nextItem = duel.deck[(startIndex + offset) % duel.deck.length];
+        if (nextItem && nextItem.url) {
+          const img = new Image();
+          img.src = nextItem.url;
+        }
+      }
+    }
+
+    function advanceDuelDeckIndex() {
+      const duel = gameState.duel;
+      duel.deckIndex++;
+      if (duel.deckIndex >= duel.deck.length && duel.deck.length > 1) {
+        duel.deck = shuffleArray(duel.deck);
+        duel.deckIndex = 0;
+      }
+    }
+
+    function loadCurrentDuelClue() {
+      const duel = gameState.duel;
+      if (!duel.deck.length) return;
+      const item = duel.deck[duel.deckIndex % duel.deck.length];
+      document.getElementById('duelImage').src = item.url;
+      preloadUpcomingClues(duel.deckIndex, 3);
+      syncControllerUI();
+    }
+
+    function updateDuelTurnHighlight() {
+      const duel = gameState.duel;
+      const cCard = document.getElementById('challengerCard');
+      const dCard = document.getElementById('defenderCard');
+      const cBadge = document.getElementById('duelChallengerTurnBadge');
+      const dBadge = document.getElementById('duelDefenderTurnBadge');
+
+      if (duel.activeTurn === 'CHALLENGER') {
+        cCard.classList.add('timer-active-challenger');
+        dCard.classList.remove('timer-active-defender');
+        cBadge.className = 'w-full py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-center text-xs md:text-sm uppercase tracking-wider';
+        cBadge.textContent = 'YOUR TURN';
+        dBadge.className = 'w-full py-1.5 rounded-xl bg-slate-800 text-slate-400 font-black text-center text-xs md:text-sm uppercase tracking-wider';
+        dBadge.textContent = 'WAITING';
+      } else {
+        dCard.classList.add('timer-active-defender');
+        cCard.classList.remove('timer-active-challenger');
+        dBadge.className = 'w-full py-1.5 rounded-xl bg-cyan-400 text-slate-950 font-black text-center text-xs md:text-sm uppercase tracking-wider';
+        dBadge.textContent = 'YOUR TURN';
+        cBadge.className = 'w-full py-1.5 rounded-xl bg-slate-800 text-slate-400 font-black text-center text-xs md:text-sm uppercase tracking-wider';
+        cBadge.textContent = 'WAITING';
+      }
+    }
+
+    function tickDuelClock() {
+      if (gameState.phase !== 'DUEL') return;
+      const duel = gameState.duel;
+      const now = performance.now();
+
+      if (duel.isPaused || (duel.isFeedbackLock && duel.feedbackType === 'CORRECT')) {
+        duel.lastTickTimestamp = now;
+        return;
+      }
+
+      const deltaSec = (now - duel.lastTickTimestamp) / 1000;
+      duel.lastTickTimestamp = now;
+
+      if (duel.activeTurn === 'CHALLENGER') {
+        duel.challengerTime = Math.max(0, duel.challengerTime - deltaSec);
+      } else {
+        duel.defenderTime = Math.max(0, duel.defenderTime - deltaSec);
+      }
+
+      document.getElementById('duelChallengerClock').textContent = Math.ceil(duel.challengerTime);
+      document.getElementById('duelDefenderClock').textContent = Math.ceil(duel.defenderTime);
+      syncControllerClocksOnly();
+
+      const activeSec = Math.ceil(
+        duel.activeTurn === 'CHALLENGER' ? duel.challengerTime : duel.defenderTime
+      );
+      if (activeSec > 0 && activeSec <= 10 && duel.lastLowTimeBeepSec !== activeSec) {
+        duel.lastLowTimeBeepSec = activeSec;
+        soundFX.playTick(false);
+      } else if (activeSec > 10) {
+        duel.lastLowTimeBeepSec = null;
+      }
+
+      if (duel.challengerTime <= 0) {
+        finishDuel(gameState.activeDefenderId, gameState.activeChallengerId);
+      } else if (duel.defenderTime <= 0) {
+        finishDuel(gameState.activeChallengerId, gameState.activeDefenderId);
+      }
+    }
+
+    function adjustActiveClock(deltaSec) {
+      if (gameState.phase !== 'DUEL') return;
+      const duel = gameState.duel;
+      if (duel.activeTurn === 'CHALLENGER') {
+        duel.challengerTime = Math.max(1, duel.challengerTime + deltaSec);
+      } else {
+        duel.defenderTime = Math.max(1, duel.defenderTime + deltaSec);
+      }
+      document.getElementById('duelChallengerClock').textContent = Math.ceil(duel.challengerTime);
+      document.getElementById('duelDefenderClock').textContent = Math.ceil(duel.defenderTime);
+      syncControllerClocksOnly();
+    }
+
+    function undoLastJudgeCall() {
+      if (gameState.phase !== 'DUEL') return;
+      const duel = gameState.duel;
+      if (!duel.undoSnapshot) return;
+
+      if (feedbackTimeout) {
+        clearTimeout(feedbackTimeout);
+        feedbackTimeout = null;
+      }
+      document.getElementById('duelWordFeedbackOverlay').classList.add('hidden');
+
+      const snap = duel.undoSnapshot;
+      duel.isFeedbackLock = false;
+      duel.feedbackType = null;
+      duel.deckIndex = snap.deckIndex;
+      duel.activeTurn = snap.activeTurn;
+      duel.challengerTime = snap.challengerTime;
+      duel.defenderTime = snap.defenderTime;
+      duel.lastTickTimestamp = performance.now();
+      duel.undoSnapshot = null;
+
+      document.getElementById('duelChallengerClock').textContent = Math.ceil(duel.challengerTime);
+      document.getElementById('duelDefenderClock').textContent = Math.ceil(duel.defenderTime);
+      loadCurrentDuelClue();
+      updateDuelTurnHighlight();
+      syncControllerUI();
+    }
+
+    function toggleDuelPause() {
+      if (gameState.phase !== 'DUEL') return;
+      gameState.duel.isPaused = !gameState.duel.isPaused;
+      gameState.duel.lastTickTimestamp = performance.now();
+      const pill = document.getElementById('duelPausedPill');
+      if (gameState.duel.isPaused) {
+        pill.classList.remove('invisible');
+      } else {
+        pill.classList.add('invisible');
+      }
+      syncControllerUI();
+    }
+
+    function validateCorrectAnswer() {
+      if (gameState.phase !== 'DUEL') return;
+      const duel = gameState.duel;
+      if (duel.isFeedbackLock) return;
+
+      duel.undoSnapshot = {
+        deckIndex: duel.deckIndex,
+        activeTurn: duel.activeTurn,
+        challengerTime: duel.challengerTime,
+        defenderTime: duel.defenderTime
+      };
+
+      soundFX.playBling();
+      duel.isFeedbackLock = true;
+      duel.feedbackType = 'CORRECT';
+
+      const currentItem = duel.deck[duel.deckIndex % duel.deck.length];
+      const fbOverlay = document.getElementById('duelWordFeedbackOverlay');
+      const fbBadge = document.getElementById('duelFeedbackBadge');
+      const fbWord = document.getElementById('duelFeedbackWord');
+      const fbSub = document.getElementById('duelFeedbackSubtext');
+
+      fbBadge.className = 'px-4 py-1 rounded-full text-sm font-black uppercase tracking-widest mb-3 bg-emerald-500/20 border border-emerald-400 text-emerald-300';
+      fbBadge.textContent = '✓ CORRECT!';
+      fbWord.className = 'feedback-banner-anim font-display text-4xl md:text-6xl font-black tracking-wide leading-tight text-emerald-400 drop-shadow-lg';
+      fbWord.textContent = currentItem ? currentItem.name.toUpperCase() : 'CORRECT';
+      fbSub.textContent = 'Switching turn...';
+      fbOverlay.classList.remove('hidden');
+
+      if (feedbackTimeout) clearTimeout(feedbackTimeout);
+      feedbackTimeout = setTimeout(() => {
+        fbOverlay.classList.add('hidden');
+        duel.isFeedbackLock = false;
+        duel.feedbackType = null;
+        advanceDuelDeckIndex();
+        duel.activeTurn = duel.activeTurn === 'CHALLENGER' ? 'DEFENDER' : 'CHALLENGER';
+        duel.lastLowTimeBeepSec = null;
+        duel.lastTickTimestamp = performance.now();
+        loadCurrentDuelClue();
+        updateDuelTurnHighlight();
+      }, GAME_CONFIG.CORRECT_PAUSE_MS);
+    }
+
+    function revokeWrongAnswer() {
+      if (gameState.phase !== 'DUEL') return;
+      const duel = gameState.duel;
+      if (duel.isFeedbackLock) return;
+
+      duel.undoSnapshot = {
+        deckIndex: duel.deckIndex,
+        activeTurn: duel.activeTurn,
+        challengerTime: duel.challengerTime,
+        defenderTime: duel.defenderTime
+      };
+
+      soundFX.playBuzz();
+      duel.isFeedbackLock = true;
+      duel.feedbackType = 'WRONG';
+
+      const currentItem = duel.deck[duel.deckIndex % duel.deck.length];
+      const fbOverlay = document.getElementById('duelWordFeedbackOverlay');
+      const fbBadge = document.getElementById('duelFeedbackBadge');
+      const fbWord = document.getElementById('duelFeedbackWord');
+      const fbSub = document.getElementById('duelFeedbackSubtext');
+
+      fbBadge.className = 'px-4 py-1 rounded-full text-sm font-black uppercase tracking-widest mb-3 bg-red-500/20 border border-red-400 text-red-300';
+      fbBadge.textContent = '✕ PASSED / WRONG (-3s)';
+      fbWord.className = 'feedback-banner-anim font-display text-4xl md:text-6xl font-black tracking-wide leading-tight text-red-500 drop-shadow-lg';
+      fbWord.textContent = currentItem ? currentItem.name.toUpperCase() : 'PASS';
+      fbSub.textContent = 'Clock keeps running for 3 seconds...';
+      fbOverlay.classList.remove('hidden');
+
+      if (feedbackTimeout) clearTimeout(feedbackTimeout);
+      feedbackTimeout = setTimeout(() => {
+        fbOverlay.classList.add('hidden');
+        duel.isFeedbackLock = false;
+        duel.feedbackType = null;
+        if (gameState.phase === 'DUEL') {
+          advanceDuelDeckIndex();
+          loadCurrentDuelClue();
+        }
+      }, GAME_CONFIG.WRONG_PENALTY_MS);
+    }
+
+    /**
+     * =========================================================================
+     * DUEL RESOLUTION & LIVE TERRITORY MERGE ANIMATION
+     * =========================================================================
+     */
+    function finishDuel(winnerId, loserId) {
+      if (duelTimerInterval) clearInterval(duelTimerInterval);
+      if (feedbackTimeout) clearTimeout(feedbackTimeout);
+      if (postDuelTimeout) clearTimeout(postDuelTimeout);
+      if (conquerAnimTimeout) clearTimeout(conquerAnimTimeout);
+
+      soundFX.playVictory();
+      gameState.phase = 'POST_DUEL';
+      gameState.lastWinnerId = winnerId;
+      gameState.lastLoserId = loserId;
+
+      const challengerWon = winnerId === gameState.activeChallengerId;
+      const winnerStats = getTerritoryStats(winnerId);
+      const loserStats = getTerritoryStats(loserId);
+
+      // If Defender wins, they inherit Challenger's category; if Challenger wins, they keep their own category
+      const inheritedCategoryKey = challengerWon ? winnerStats.categoryKey : loserStats.categoryKey;
+      const inheritedCategoryLabel = getCategoryDisplayLabel(inheritedCategoryKey);
+
+      const newlyConquered = new Set();
+      gameState.cells.forEach((cell) => {
+        if (cell.ownerId === loserId || cell.ownerId === winnerId) {
+          if (cell.ownerId === loserId) newlyConquered.add(cell.index);
+          cell.ownerId = winnerId;
+          cell.categoryKey = inheritedCategoryKey;
+          cell.color = winnerStats.color;
+        }
+      });
+
+      document.getElementById('duelOverlay').classList.add('hidden');
+      document.getElementById('winnerHeadline').textContent = `CHAIR #${winnerId} WINS!`;
+      document.getElementById('winnerSubheadline').textContent =
+        `Conquers Chair #${loserId}'s territory${!challengerWon ? ` and inherits "${inheritedCategoryLabel}"` : ''}!`;
+
+      const winnerOverlay = document.getElementById('winnerOverlay');
+      winnerOverlay.classList.remove('hidden');
+
+      const remaining = getActiveOwnerIds().length;
+      if (remaining === 1) {
+        gameState.phase = 'CHAMPION';
+        gameState.activeChallengerId = winnerId;
+        gameState.activeDefenderId = null;
+        document.getElementById('winnerHeadline').textContent = `🏆 CHAIR #${winnerId} IS THE CHAMPION! 🏆`;
+        document.getElementById('winnerSubheadline').textContent = 'Conquered all 32 seats of THE CHAIRS!';
+        saveTournamentState();
+        syncControllerUI();
+        return;
+      }
+
+      gameState.activeChallengerId = winnerId;
+      gameState.activeDefenderId = null;
+      saveTournamentState();
+      syncControllerUI();
+
+      // After 2.4s, drop winner modal so crowd watches the smooth territory merge on the grid!
+      postDuelTimeout = setTimeout(() => {
+        postDuelTimeout = null;
+        winnerOverlay.classList.add('hidden');
+        if (gameState.phase !== 'POST_DUEL') return;
+        gameState.recentlyConqueredCells = newlyConquered;
+        soundFX.playConquer();
+        document.getElementById('stagePromptPill').textContent =
+          `Chair #${winnerId} absorbed Chair #${loserId}! Awaiting Winner's Choice...`;
+        renderProjectorGrid();
+
+        conquerAnimTimeout = setTimeout(() => {
+          conquerAnimTimeout = null;
+          gameState.recentlyConqueredCells.clear();
+        }, 900);
+      }, 2400);
+    }
+
+    function postDuelContinueAttacking() {
+      if (gameState.phase !== 'POST_DUEL') return;
+      if (postDuelTimeout) {
+        clearTimeout(postDuelTimeout);
+        postDuelTimeout = null;
+      }
+      document.getElementById('winnerOverlay').classList.add('hidden');
+      const winnerId = gameState.lastWinnerId;
+      gameState.phase = 'MAP';
+      gameState.activeChallengerId = winnerId;
+      gameState.activeDefenderId = null;
+
+      const stats = getTerritoryStats(winnerId);
+      document.getElementById('stagePromptPill').textContent =
+        `Chair #${winnerId} Stays on Attack! Select an Adjacent Target (${stats.category})`;
+      renderProjectorGrid();
+      saveTournamentState();
+      syncControllerUI();
+    }
+
+    function postDuelReturnToFloor() {
+      if (gameState.phase !== 'POST_DUEL') return;
+      if (postDuelTimeout) {
+        clearTimeout(postDuelTimeout);
+        postDuelTimeout = null;
+      }
+      document.getElementById('winnerOverlay').classList.add('hidden');
+      gameState.phase = 'MAP';
+      gameState.activeChallengerId = null;
+      gameState.activeDefenderId = null;
+      document.getElementById('stagePromptPill').textContent =
+        'Winner Returned to The Chairs! Select Next Challenger or Run Randomizer';
+      renderProjectorGrid();
+      saveTournamentState();
+      syncControllerUI();
+    }
+
+    /**
+     * =========================================================================
+     * DEDICATED POP-UP CONTROLLER WINDOW (OPERATOR SCREEN)
+     * =========================================================================
+     */
+    function getControllerMarkup() {
+      return `
+        <div class="max-w-3xl mx-auto p-4 md:p-5 space-y-4 text-slate-100 font-sans">
+          <!-- Controller Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+            <div>
+              <h1 class="text-lg font-black tracking-wide text-amber-400">🎛️ THE CHAIRS — OPERATOR CONTROLLER</h1>
+              <p id="ctrlPhaseLabel" class="text-xs text-slate-400 font-semibold">Phase: MAP • Ready</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="ctrlBtnSplash" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-amber-300 text-xs font-bold cursor-pointer">
+                🎬 Title Screen
+              </button>
+              <button id="ctrlBtnMute" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold cursor-pointer">
+                🔊 Sound ON
+              </button>
+            </div>
+          </div>
+
+          <!-- Dataset & Branding Setup -->
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">1. game_assets &amp; Language Setup</div>
+              <div class="flex items-center gap-1.5">
+                <label for="ctrlLangSelect" class="text-[11px] text-slate-400 font-semibold">Labels:</label>
+                <select id="ctrlLangSelect" class="px-2 py-1 rounded bg-slate-800 border border-slate-700 text-xs font-bold text-slate-100 cursor-pointer">
+                  <option value="en">English</option>
+                  <option value="ar">العربية (Original)</option>
+                  <option value="both">Bilingual (EN • AR)</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="ctrlBtnReloadAssets" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer shadow">
+                🔄 Reload game_assets
+              </button>
+              <button id="ctrlBtnShuffleCats" class="px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs cursor-pointer">
+                🔀 Shuffle Chairs
+              </button>
+              <button id="ctrlBtnResetGame" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-red-900/70 border border-slate-700 text-red-300 font-bold text-xs cursor-pointer">
+                🗑️ Reset Match
+              </button>
+              <label class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs cursor-pointer">
+                📂 Custom Folder
+                <input id="ctrlFolderInput" type="file" webkitdirectory directory multiple class="hidden" />
+              </label>
+              <button id="ctrlBtnDemo" class="px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs cursor-pointer">
+                🧪 Demo
+              </button>
+              <label class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs cursor-pointer">
+                🖼️ Logo PNG
+                <input id="ctrlLogoInput" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div id="ctrlDatasetStatus" class="text-xs text-slate-400">
+              Scanning game_assets/ folder...
+            </div>
+          </div>
+
+          <!-- Matchmaking & Grid Selector -->
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">2. Chair Selection &amp; Randomizer</div>
+              <div class="flex items-center gap-2">
+                <button id="ctrlBtnRandomizer" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs cursor-pointer">
+                  🎲 Randomizer
+                </button>
+                <button id="ctrlBtnClearSelection" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs cursor-pointer">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Mini 4x8 Map -->
+            <div id="ctrlMiniGrid" class="grid gap-1.5" style="grid-template-columns: repeat(${GAME_CONFIG.COLS}, minmax(0, 1fr));"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div id="ctrlMatchupSummary" class="text-xs font-bold text-slate-300">
+                Select a Challenger chair, then an adjacent Defender chair.
+              </div>
+              <button id="ctrlBtnStartDuel" disabled
+                class="px-4 py-2 rounded-lg bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider cursor-pointer transition">
+                ▶ Start 3-2-1 Duel (Enter)
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Duel Controls -->
+          <div class="p-4 rounded-xl bg-slate-900 border-2 border-amber-400/40 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">3. Live Duel Judge Controls</span>
+              <button id="ctrlBtnPauseDuel" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs cursor-pointer">
+                ⏸ Pause / Resume
+              </button>
+            </div>
+
+            <!-- Clocks & Current Answer Preview -->
+            <div class="grid grid-cols-3 gap-2 items-center text-center bg-slate-950 p-3 rounded-xl border border-slate-800">
+              <div>
+                <div class="text-[10px] uppercase font-bold text-amber-400">Challenger</div>
+                <div id="ctrlChallengerLabel" class="text-xs font-bold text-slate-300">—</div>
+                <div id="ctrlChallengerClock" class="text-3xl font-black text-amber-400 tabular-nums">${GAME_CONFIG.ROUND_SECONDS}</div>
+              </div>
+              <div class="px-2">
+                <div class="text-[10px] uppercase font-bold text-slate-400 mb-1">Current Answer</div>
+                <div id="ctrlCurrentAnswer" class="text-sm md:text-base font-black text-white bg-slate-900 border border-slate-700 rounded-lg py-2 px-2 break-words">
+                  —
+                </div>
+                <div id="ctrlActiveTurnText" class="text-[11px] font-bold text-emerald-400 mt-1">Waiting...</div>
+              </div>
+              <div>
+                <div class="text-[10px] uppercase font-bold text-cyan-400">Defender</div>
+                <div id="ctrlDefenderLabel" class="text-xs font-bold text-slate-300">—</div>
+                <div id="ctrlDefenderClock" class="text-3xl font-black text-cyan-400 tabular-nums">${GAME_CONFIG.ROUND_SECONDS}</div>
+              </div>
+            </div>
+
+            <!-- Primary Judge Action Buttons -->
+            <div class="grid grid-cols-2 gap-3">
+              <button id="ctrlBtnCorrect"
+                class="py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-black text-sm shadow-lg cursor-pointer transition">
+                ✓ CORRECT (Space / →)
+              </button>
+              <button id="ctrlBtnWrong"
+                class="py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-black text-sm shadow-lg cursor-pointer transition">
+                ✕ PASS / WRONG (Backspace / P)
+              </button>
+            </div>
+
+            <!-- Live Safety Controls -->
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button id="ctrlBtnUndoJudge"
+                class="py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-amber-300 font-bold text-xs cursor-pointer">
+                ↩ Undo Last Call
+              </button>
+              <button id="ctrlBtnAdd2s"
+                class="py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold text-xs cursor-pointer">
+                +2s Active Clock
+              </button>
+              <button id="ctrlBtnSub2s"
+                class="py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 font-bold text-xs cursor-pointer">
+                -2s Active Clock
+              </button>
+            </div>
+          </div>
+
+          <!-- Post-Duel Winner Decision -->
+          <div id="ctrlPostDuelBox" class="p-3.5 rounded-xl bg-amber-950/30 border border-amber-400/50 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">4. Post-Duel Winner Decision</div>
+            <p id="ctrlPostDuelText" class="text-xs text-slate-300">
+              After a duel ends, choose whether the winner keeps attacking or returns to The Chairs.
+            </p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button id="ctrlBtnStayAttack"
+                class="py-2.5 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer">
+                ⚔️ Stay &amp; Challenge Next
+              </button>
+              <button id="ctrlBtnReturnFloor"
+                class="py-2.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-xs cursor-pointer">
+                🪑 Return to The Chairs
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindControllerEvents(rootDoc) {
+      const byId = (id) => rootDoc.getElementById(id);
+
+      const blurAfterClick = (fn) => (e) => {
+        if (e && e.currentTarget && typeof e.currentTarget.blur === 'function') {
+          e.currentTarget.blur();
+        }
+        fn(e);
+      };
+
+      const folderInput = byId('ctrlFolderInput');
+      if (folderInput) {
+        folderInput.onchange = (e) => handleFolderUpload(e.target.files);
+      }
+
+      const logoInput = byId('ctrlLogoInput');
+      if (logoInput) {
+        logoInput.onchange = (e) => handleCustomLogoUpload(e.target.files[0]);
+      }
+
+      const langSelect = byId('ctrlLangSelect');
+      if (langSelect) {
+        langSelect.value = gameState.displayLanguage;
+        langSelect.onchange = (e) => {
+          setDisplayLanguage(e.target.value);
+          e.target.blur();
+        };
+      }
+
+      const btnReloadAssets = byId('ctrlBtnReloadAssets');
+      if (btnReloadAssets) btnReloadAssets.onclick = blurAfterClick(() => loadGameAssetsAuto(true));
+
+      const btnShuffleCats = byId('ctrlBtnShuffleCats');
+      if (btnShuffleCats) btnShuffleCats.onclick = blurAfterClick(() => shuffleChairCategories());
+
+      const btnResetGame = byId('ctrlBtnResetGame');
+      if (btnResetGame) btnResetGame.onclick = blurAfterClick(() => resetTournamentState());
+
+      const btnDemo = byId('ctrlBtnDemo');
+      if (btnDemo) btnDemo.onclick = blurAfterClick(() => loadDemoDataset());
+
+      const btnSplash = byId('ctrlBtnSplash');
+      if (btnSplash) {
+        btnSplash.onclick = blurAfterClick(() => {
+          const splash = document.getElementById('introSplashOverlay');
+          const isHidden = splash.classList.contains('hidden');
+          toggleIntroSplash(isHidden);
+        });
+      }
+
+      const btnMute = byId('ctrlBtnMute');
+      if (btnMute) btnMute.onclick = blurAfterClick(() => toggleAudioMute());
+
+      const btnRandomizer = byId('ctrlBtnRandomizer');
+      if (btnRandomizer) btnRandomizer.onclick = blurAfterClick(() => runRandomizer());
+
+      const btnClear = byId('ctrlBtnClearSelection');
+      if (btnClear) {
+        btnClear.onclick = blurAfterClick(() => {
+          if (gameState.phase !== 'MAP') return;
+          gameState.activeChallengerId = null;
+          gameState.activeDefenderId = null;
+          renderProjectorGrid();
+          syncControllerUI();
+        });
+      }
+
+      const btnStartDuel = byId('ctrlBtnStartDuel');
+      if (btnStartDuel) btnStartDuel.onclick = blurAfterClick(() => startCountdownAndDuel());
+
+      const btnPauseDuel = byId('ctrlBtnPauseDuel');
+      if (btnPauseDuel) btnPauseDuel.onclick = blurAfterClick(() => toggleDuelPause());
+
+      const btnCorrect = byId('ctrlBtnCorrect');
+      if (btnCorrect) btnCorrect.onclick = blurAfterClick(() => validateCorrectAnswer());
+
+      const btnWrong = byId('ctrlBtnWrong');
+      if (btnWrong) btnWrong.onclick = blurAfterClick(() => revokeWrongAnswer());
+
+      const btnUndo = byId('ctrlBtnUndoJudge');
+      if (btnUndo) btnUndo.onclick = blurAfterClick(() => undoLastJudgeCall());
+
+      const btnAdd2s = byId('ctrlBtnAdd2s');
+      if (btnAdd2s) btnAdd2s.onclick = blurAfterClick(() => adjustActiveClock(2));
+
+      const btnSub2s = byId('ctrlBtnSub2s');
+      if (btnSub2s) btnSub2s.onclick = blurAfterClick(() => adjustActiveClock(-2));
+
+      const btnStay = byId('ctrlBtnStayAttack');
+      if (btnStay) btnStay.onclick = blurAfterClick(() => postDuelContinueAttacking());
+
+      const btnReturn = byId('ctrlBtnReturnFloor');
+      if (btnReturn) btnReturn.onclick = blurAfterClick(() => postDuelReturnToFloor());
+
+      // Keyboard shortcuts inside Controller window
+      rootDoc.onkeydown = (e) => handleOperatorKeydown(e);
+    }
+
+    function openControllerPopup() {
+      soundFX.init();
+
+      if (controllerWindow && !controllerWindow.closed) {
+        controllerWindow.focus();
+        syncControllerUI();
+        return;
+      }
+
+      let popup = null;
+      try {
+        popup = window.open('', 'TheChairsController', 'width=860,height=900,menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=yes');
+      } catch (err) {
+        popup = null;
+      }
+
+      if (!popup || popup.closed || typeof popup.closed === 'undefined') {
+        document.getElementById('popupBlockedModal').classList.remove('hidden');
+        return;
+      }
+
+      controllerWindow = popup;
+      const doc = popup.document;
+      doc.open();
+      doc.write(`<!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8" />
+          <title>THE CHAIRS — Controller</title>
+          <script src="https://cdn.tailwindcss.com"><\/script>
+        </head>
+        <body class="bg-[#040814] text-slate-100 min-h-screen">
+          ${getControllerMarkup()}
+        </body>
+        </html>`);
+      doc.close();
+
+      let attempts = 0;
+      const waitReady = setInterval(() => {
+        attempts++;
+        if (popup.closed) {
+          clearInterval(waitReady);
+          return;
+        }
+        if (popup.document && popup.document.getElementById('ctrlMiniGrid')) {
+          clearInterval(waitReady);
+          bindControllerEvents(popup.document);
+          syncControllerUI();
+        } else if (attempts > 40) {
+          clearInterval(waitReady);
+        }
+      }, 40);
+    }
+
+    function openDockedControllerFallback() {
+      dockedControllerActive = true;
+      const wrapper = document.getElementById('dockedControllerWrapper');
+      const mount = document.getElementById('dockedControllerMount');
+      mount.innerHTML = getControllerMarkup();
+      wrapper.classList.remove('hidden');
+      bindControllerEvents(document);
+      syncControllerUI();
+    }
+
+    function closeDockedControllerFallback() {
+      dockedControllerActive = false;
+      document.getElementById('dockedControllerWrapper').classList.add('hidden');
+      document.getElementById('dockedControllerMount').innerHTML = '';
+    }
+
+    function getActiveControllerRoots() {
+      const roots = [];
+      if (controllerWindow && !controllerWindow.closed && controllerWindow.document) {
+        roots.push(controllerWindow.document);
+      }
+      if (dockedControllerActive) {
+        roots.push(document);
+      }
+      return roots;
+    }
+
+    function syncControllerClocksOnly() {
+      const roots = getActiveControllerRoots();
+      if (roots.length === 0) return;
+
+      const cSec = Math.ceil(gameState.duel.challengerTime);
+      const dSec = Math.ceil(gameState.duel.defenderTime);
+
+      roots.forEach((doc) => {
+        const cEl = doc.getElementById('ctrlChallengerClock');
+        const dEl = doc.getElementById('ctrlDefenderClock');
+        if (cEl) cEl.textContent = cSec;
+        if (dEl) dEl.textContent = dSec;
+      });
+    }
+
+    function syncControllerUI() {
+      const roots = getActiveControllerRoots();
+      if (roots.length === 0) return;
+
+      const adjacentTargets = getAdjacentOwnerIds(gameState.activeChallengerId);
+      const splashVisible = !document.getElementById('introSplashOverlay').classList.contains('hidden');
+
+      roots.forEach((doc) => {
+        const byId = (id) => doc.getElementById(id);
+
+        const phaseEl = byId('ctrlPhaseLabel');
+        if (phaseEl) phaseEl.textContent = `Phase: ${gameState.phase} • ${getActiveOwnerIds().length} Chairs Remaining`;
+
+        const splashBtn = byId('ctrlBtnSplash');
+        if (splashBtn) splashBtn.textContent = splashVisible ? '🎬 Hide Title Screen' : '🎬 Show Title Screen';
+
+        const muteBtn = byId('ctrlBtnMute');
+        if (muteBtn) muteBtn.textContent = soundFX.muted ? '🔇 Muted' : '🔊 Sound ON';
+
+        const langSelect = byId('ctrlLangSelect');
+        if (langSelect && langSelect.value !== gameState.displayLanguage) {
+          langSelect.value = gameState.displayLanguage;
+        }
+
+        const dsStatus = byId('ctrlDatasetStatus');
+        if (dsStatus) {
+          const { source, totalFolders, populatedFolders, emptyFolders, totalImages } = gameState.assetStats;
+          if (totalFolders > 0) {
+            const emptyPreview = emptyFolders.length > 0
+              ? ` • Empty folders (${emptyFolders.length}): ${emptyFolders.slice(0, 5).join(', ')}${emptyFolders.length > 5 ? '…' : ''}`
+              : ' • All folders populated!';
+            dsStatus.textContent = `Source: ${source} • ${populatedFolders}/${totalFolders} ready (${totalImages} images)${emptyPreview}`;
+          } else {
+            dsStatus.textContent = 'No images loaded yet. Run Start_The_Chairs.bat or click Demo / Custom Folder.';
+          }
+        }
+
+        // Render Mini Grid in Controller
+        const miniGrid = byId('ctrlMiniGrid');
+        if (miniGrid) {
+          miniGrid.innerHTML = '';
+          gameState.cells.forEach((cell) => {
+            const btn = doc.createElement('button');
+            const isChallenger = cell.ownerId === gameState.activeChallengerId;
+            const isDefender = cell.ownerId === gameState.activeDefenderId;
+            const isAdjacent = adjacentTargets.has(cell.ownerId);
+            const catCount = (gameState.categoriesByKey[cell.categoryKey] || []).length;
+            const catLabel = getCategoryDisplayLabel(cell.categoryKey);
+
+            let cls = 'p-1.5 rounded text-center text-[11px] font-extrabold border transition cursor-pointer truncate ';
+            if (isChallenger) {
+              cls += 'bg-amber-500 text-slate-950 border-amber-200 ring-2 ring-amber-300';
+            } else if (isDefender) {
+              cls += 'bg-cyan-400 text-slate-950 border-white ring-2 ring-cyan-200';
+            } else if (isAdjacent) {
+              cls += 'bg-blue-900/90 text-cyan-200 border-cyan-400 hover:bg-blue-800';
+            } else if (catCount === 0) {
+              cls += 'bg-slate-900/60 text-slate-500 border-slate-800 hover:bg-slate-800';
+            } else {
+              cls += 'bg-slate-800/90 text-slate-200 border-slate-700 hover:bg-slate-700';
+            }
+
+            btn.className = cls;
+            btn.title = `Chair #${cell.chairNumber} (Owner: #${cell.ownerId} — ${catLabel} • ${catCount} images)`;
+            const baseLabel = cell.ownerId === cell.chairNumber ? `#${cell.chairNumber}` : `#${cell.chairNumber}→#${cell.ownerId}`;
+            btn.textContent = catCount > 0 ? baseLabel : `${baseLabel}·0`;
+            btn.onclick = () => {
+              if (gameState.phase !== 'MAP') return;
+              if (!gameState.activeChallengerId) {
+                selectChallenger(cell.ownerId);
+              } else if (cell.ownerId === gameState.activeChallengerId) {
+                gameState.activeChallengerId = null;
+                gameState.activeDefenderId = null;
+                renderProjectorGrid();
+                syncControllerUI();
+              } else if (adjacentTargets.has(cell.ownerId)) {
+                selectDefender(cell.ownerId);
+              } else {
+                selectChallenger(cell.ownerId);
+              }
+            };
+            miniGrid.appendChild(btn);
+          });
+        }
+
+        // Matchup Summary & Start Button
+        const summaryEl = byId('ctrlMatchupSummary');
+        const startBtn = byId('ctrlBtnStartDuel');
+        if (summaryEl && startBtn) {
+          const cStats = gameState.activeChallengerId ? getTerritoryStats(gameState.activeChallengerId) : null;
+          const dStats = gameState.activeDefenderId ? getTerritoryStats(gameState.activeDefenderId) : null;
+          if (cStats && dStats) {
+            summaryEl.textContent = `Chair #${cStats.ownerId} attacks Chair #${dStats.ownerId} (${dStats.category})`;
+            startBtn.disabled = gameState.phase !== 'MAP';
+          } else if (cStats) {
+            summaryEl.textContent = `Challenger: Chair #${cStats.ownerId} — Click a cyan adjacent chair!`;
+            startBtn.disabled = true;
+          } else {
+            summaryEl.textContent = 'Select a Challenger chair, then an adjacent Defender chair.';
+            startBtn.disabled = true;
+          }
+        }
+
+        // Live Duel Clocks & Answer Preview
+        const duel = gameState.duel;
+        const cLabel = byId('ctrlChallengerLabel');
+        const dLabel = byId('ctrlDefenderLabel');
+        const cClock = byId('ctrlChallengerClock');
+        const dClock = byId('ctrlDefenderClock');
+        const ansEl = byId('ctrlCurrentAnswer');
+        const turnEl = byId('ctrlActiveTurnText');
+
+        if (cLabel) cLabel.textContent = gameState.activeChallengerId ? `Chair #${gameState.activeChallengerId}` : '—';
+        if (dLabel) dLabel.textContent = gameState.activeDefenderId ? `Chair #${gameState.activeDefenderId}` : '—';
+        if (cClock) cClock.textContent = Math.ceil(duel.challengerTime);
+        if (dClock) dClock.textContent = Math.ceil(duel.defenderTime);
+
+        if (ansEl) {
+          if (gameState.phase === 'DUEL' && duel.deck.length > 0) {
+            const item = duel.deck[duel.deckIndex % duel.deck.length];
+            ansEl.textContent = item ? item.name : '—';
+          } else {
+            ansEl.textContent = '—';
+          }
+        }
+
+        if (turnEl) {
+          if (gameState.phase === 'DUEL') {
+            turnEl.textContent = duel.isPaused
+              ? '⏸ PAUSED'
+              : `Active: ${duel.activeTurn === 'CHALLENGER' ? `Chair #${gameState.activeChallengerId}` : `Chair #${gameState.activeDefenderId}`}`;
+          } else {
+            turnEl.textContent = 'Waiting...';
+          }
+        }
+
+        const undoBtn = byId('ctrlBtnUndoJudge');
+        if (undoBtn) {
+          undoBtn.disabled = gameState.phase !== 'DUEL' || !duel.undoSnapshot;
+        }
+
+        // Post-Duel Controls State
+        const stayBtn = byId('ctrlBtnStayAttack');
+        const retBtn = byId('ctrlBtnReturnFloor');
+        const postText = byId('ctrlPostDuelText');
+        const isPostDuel = gameState.phase === 'POST_DUEL';
+        if (stayBtn) stayBtn.disabled = !isPostDuel;
+        if (retBtn) retBtn.disabled = !isPostDuel;
+        if (postText) {
+          postText.textContent = isPostDuel
+            ? `Chair #${gameState.lastWinnerId} won! Does Chair #${gameState.lastWinnerId} continue attacking or return to The Chairs?`
+            : 'After a duel ends, choose whether the winner keeps attacking or returns to The Chairs.';
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * GLOBAL KEYBOARD SHORTCUTS (PROJECTOR & CONTROLLER)
+     * =========================================================================
+     */
+    function handleOperatorKeydown(e) {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+
+      if (e.code === 'KeyC') {
+        e.preventDefault();
+        openControllerPopup();
+        return;
+      }
+
+      if (e.code === 'Enter') {
+        const splashVisible = !document.getElementById('introSplashOverlay').classList.contains('hidden');
+        if (splashVisible) {
+          e.preventDefault();
+          toggleIntroSplash(false);
+          return;
+        }
+        e.preventDefault();
+        if (gameState.phase === 'MAP' && gameState.activeChallengerId && gameState.activeDefenderId) {
+          startCountdownAndDuel();
+        } else if (gameState.phase === 'DUEL') {
+          toggleDuelPause();
+        }
+        return;
+      }
+
+      if (gameState.phase === 'DUEL') {
+        if (e.code === 'Space' || e.code === 'ArrowRight') {
+          e.preventDefault();
+          validateCorrectAnswer();
+        } else if (e.code === 'Backspace' || e.code === 'KeyP') {
+          e.preventDefault();
+          revokeWrongAnswer();
+        }
+      }
+    }
+
+    window.addEventListener('keydown', handleOperatorKeydown);
+
+    // Boot: show animated logo video first & auto-load game_assets/ in the background
+    window.addEventListener('DOMContentLoaded', () => {
+      loadGameAssetsAuto(false);
+    });
+  </script>
+</body>
+</html>
